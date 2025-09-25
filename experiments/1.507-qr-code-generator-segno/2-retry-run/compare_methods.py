@@ -6,9 +6,12 @@ QR Code Generator using segno library - 4 Method Comparison
 
 import os
 import sys
+import time
+import tempfile
 from pathlib import Path
 import importlib.util
 import traceback
+from statistics import mean, stdev
 
 def load_module(method_path, module_name="qr_generator"):
     """Dynamically load a module from a method folder."""
@@ -41,6 +44,63 @@ def count_lines_of_code(file_path):
         return 0
     return loc
 
+def benchmark_method(module, test_data):
+    """Benchmark a method implementation with runtime measurements."""
+    print("⏱️  Performance Benchmarking:")
+
+    benchmarks = {}
+
+    # Test basic QR generation performance
+    test_cases = [
+        ("Short text", "Hello World"),
+        ("Medium text", "This is a medium length text for QR code generation testing with various characters !@#$%"),
+        ("Long text", "A" * 500),
+        ("Unicode text", "Hello 世界! 🌍 This includes unicode characters: ñáéíóú αβγδε")
+    ]
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        for test_name, text in test_cases:
+            times = []
+
+            # Run multiple iterations for reliable timing
+            for i in range(10):
+                filename = f"{temp_dir}/bench_{i}.png"
+
+                try:
+                    start_time = time.perf_counter()
+
+                    # Test the primary function (try different possible function names)
+                    if hasattr(module, 'generate_qr_code'):
+                        result = module.generate_qr_code(text)
+                    elif hasattr(module, 'generate_qr'):
+                        result = module.generate_qr(text, filename)
+                    else:
+                        print(f"   ❌ No recognized QR generation function found")
+                        break
+
+                    end_time = time.perf_counter()
+                    times.append((end_time - start_time) * 1000)  # Convert to milliseconds
+
+                except Exception as e:
+                    print(f"   ❌ Error in {test_name}: {str(e)[:50]}...")
+                    break
+
+            if times:
+                avg_time = mean(times)
+                std_time = stdev(times) if len(times) > 1 else 0
+                benchmarks[test_name] = {
+                    'avg_ms': avg_time,
+                    'std_ms': std_time,
+                    'min_ms': min(times),
+                    'max_ms': max(times)
+                }
+                print(f"   {test_name}: {avg_time:.2f}ms ±{std_time:.2f}ms (min: {min(times):.2f}ms, max: {max(times):.2f}ms)")
+            else:
+                benchmarks[test_name] = None
+                print(f"   {test_name}: ❌ Benchmark failed")
+
+    return benchmarks
+
 def analyze_method(method_num, method_name, method_path):
     """Analyze a single method implementation."""
     print(f"\n{'='*60}")
@@ -65,31 +125,45 @@ def analyze_method(method_num, method_name, method_path):
     print(f"📁 Implementation: {qr_loc} lines of code")
     print(f"🧪 Tests: {test_loc} lines of code")
 
-    # Load the module (without dependencies)
-    try:
-        with open(qr_generator_path, 'r') as f:
-            code = f.read()
+    # Load the module for runtime testing
+    module = load_module(method_path)
+    benchmarks = {}
 
+    if module:
         # Count functions
-        import ast
-        tree = ast.parse(code)
-        functions = [node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)]
-        print(f"🔧 Functions: {len(functions)} ({', '.join(functions)})")
+        try:
+            with open(qr_generator_path, 'r') as f:
+                code = f.read()
 
-        return {
-            'method_num': method_num,
-            'method_name': method_name,
-            'path': method_path,
-            'qr_loc': qr_loc,
-            'test_loc': test_loc,
-            'total_loc': qr_loc + test_loc,
-            'functions': functions,
-            'code': code
-        }
+            import ast
+            tree = ast.parse(code)
+            functions = [node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)]
+            print(f"🔧 Functions: {len(functions)} ({', '.join(functions)})")
 
-    except Exception as e:
-        print(f"❌ Error analyzing code: {e}")
-        return None
+            # Run performance benchmarks
+            benchmarks = benchmark_method(module, ["Hello World", "Test data"])
+
+        except Exception as e:
+            print(f"⚠️  Code analysis error: {e}")
+            functions = []
+            code = ""
+    else:
+        print(f"❌ Could not load module for benchmarking")
+        functions = []
+        code = ""
+
+    return {
+        'method_num': method_num,
+        'method_name': method_name,
+        'path': method_path,
+        'module': module,
+        'qr_loc': qr_loc,
+        'test_loc': test_loc,
+        'total_loc': qr_loc + test_loc,
+        'functions': functions,
+        'code': code,
+        'benchmarks': benchmarks
+    }
 
 def run_comparison():
     """Run the complete methodology comparison."""
@@ -156,8 +230,54 @@ def run_comparison():
     if avg_impl_loc > 0:
         print(f"Average Test/Code Ratio: {avg_test_loc/avg_impl_loc:.1f}:1")
 
+    # Performance comparison
+    print("\n⏱️  PERFORMANCE COMPARISON:")
+    performance_data = {}
+    for result in results:
+        if result['benchmarks']:
+            short_text_bench = result['benchmarks'].get('Short text')
+            if short_text_bench:
+                performance_data[result['method_name']] = short_text_bench['avg_ms']
+
+    if performance_data:
+        fastest_method = min(performance_data.items(), key=lambda x: x[1])
+        slowest_method = max(performance_data.items(), key=lambda x: x[1])
+
+        print(f"🏃‍♂️ Fastest: {fastest_method[0]} ({fastest_method[1]:.2f}ms average)")
+        print(f"🐌 Slowest: {slowest_method[0]} ({slowest_method[1]:.2f}ms average)")
+
+        # Performance rankings
+        sorted_perf = sorted(performance_data.items(), key=lambda x: x[1])
+        print("\nPerformance Rankings (Short Text):")
+        for i, (method, avg_ms) in enumerate(sorted_perf, 1):
+            print(f"  {i}. {method}: {avg_ms:.2f}ms")
+    else:
+        print("❌ No performance data available (segno dependency needed)")
+
+    # Development time comparison
+    print(f"\n🕒 DEVELOPMENT TIME COMPARISON:")
+    development_times = {
+        "Method 1 (Immediate)": "4m 4s",
+        "Method 2 (Spec-driven)": "[Not yet measured]",
+        "Method 3 (TDD)": "[Not measured - recovered from failure]",
+        "Method 4 (Adaptive TDD)": "[Not measured - recovered from failure]"
+    }
+
+    for method, time_taken in development_times.items():
+        print(f"{method}: {time_taken}")
+
+    print("\nDevelopment Time Breakdown:")
+    print("- Method 1: Task agent execution (includes analysis, coding, testing)")
+    print("- Methods 3&4: Lost due to experimental failure - recovered from inline code")
+    print("- Method 2: Pending execution with time measurement")
+    print("\nNote: Times measure end-to-end development including:")
+    print("  • Requirement analysis")
+    print("  • Implementation coding")
+    print("  • Test creation")
+    print("  • Documentation writing")
+
     print(f"\n✅ Comparison complete! Analyzed {len(results)} methodologies.")
-    print(f"\n📋 Note: This is a code-structure analysis. segno dependency needed for runtime testing.")
+    print(f"\n📋 Runtime measurements require segno library installation.")
 
 if __name__ == "__main__":
     run_comparison()
