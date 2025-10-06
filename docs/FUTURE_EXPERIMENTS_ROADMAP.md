@@ -4,8 +4,9 @@
 > **Results**: Prompt engineering = 22-36% speed gain; Monte Carlo sampling = 20% quality gain
 > **Research Integrity**: Rejected invalid Finding 11 (N=1, random variation)
 
-> **NEXT**: Experiment 1.609 (Progressive Prompt Enhancement) - Proper validation study
+> **NEXT**: Experiment 1.608.C (Progressive Prompt Enhancement) - Proper validation study
 > **Goal**: Validate prompt engineering finding with controlled design (4 prompt levels × 4 methods)
+> **Note**: 1.609 remains Intent Classifier per OLLAMA_EXPERIMENTS_SERIES.md
 
 > **NEW**: Reorganized with hierarchical numbering system (T.DCC format)
 > See [EXPERIMENT_NUMBERING_SYSTEM.md](EXPERIMENT_NUMBERING_SYSTEM.md) for complete mapping
