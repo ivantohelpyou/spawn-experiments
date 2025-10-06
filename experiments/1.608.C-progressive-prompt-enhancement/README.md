@@ -1,8 +1,21 @@
 # Experiment 1.608.C: Progressive Prompt Enhancement
 
-**Status**: 🔬 Planned
+**Status**: ⚠️ **ON HOLD - DESIGN ISSUES**
 **Type**: Validation Study
 **Validates**: [Finding #09 - Prompt Engineering as Force Multiplier](../../findings/09-prompt-engineering-force-multiplier-1608.md)
+
+---
+
+## ⚠️ WARNING: Critical Design Issues
+
+**This experiment has unresolved questions. READ [EXPERIMENT_SETUP.md](EXPERIMENT_SETUP.md) before proceeding.**
+
+**Key Issues**:
+1. Conflates task specification quality vs LLM prompt quality
+2. Domain specificity: haiku principles may not generalize
+3. Method 2 confound: already does specification phase
+
+**Recommendation**: Skip in favor of 1.609 Intent Classifier (tests domain generalization more efficiently)
 
 ---
 

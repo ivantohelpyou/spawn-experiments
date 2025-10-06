@@ -1,19 +1,98 @@
 # Experiment 1.608.C: Progressive Prompt Enhancement Study
 
 **Date**: 2025-10-06
-**Status**: 🔬 Planned
+**Status**: ⚠️ **ON HOLD - CRITICAL DESIGN ISSUES**
 **Type**: Validation Study - Controlled Experiment
 **Parent Experiment**: 1.608 Story-to-Haiku Converter
 
 ---
 
-## Purpose
+## ⚠️ OPEN QUESTIONS - READ BEFORE EXECUTING
+
+### Critical Issue #1: What Variable Are We Testing?
+
+**Problem**: This experiment conflates two different variables:
+- **Variable A**: Task specification quality (what we give to the methodology)
+- **Variable B**: LLM prompt quality (what goes in the implementation code)
+
+**Finding #09 discovered**: Variable B improvements (better prompts IN THE CODE)
+**This experiment tests**: Variable A (better task specifications TO the methodologies)
+
+**These are different things!**
+
+### Critical Issue #2: Domain Specificity
+
+**Problem**: "Optimized prompts" may be haiku-specific, not universal principles.
+
+**Haiku-specific improvements**:
+- 5-7-5 syllable structure examples
+- Poetic imagery techniques
+- Creative writing strategies
+
+**Questionable generalization**: Do these principles apply to:
+- Intent classification? (analytical task)
+- Code generation? (technical task)
+- Data extraction? (structured task)
+
+**Finding #09 claims**: "Universal force multiplier"
+**Evidence**: N=1 domain (poetry/creative writing only)
+
+### Critical Issue #3: Method 2 Confound
+
+**Problem**: Method 2 already does specification-driven development.
+
+**Scenario**:
+- Level 0 (minimal spec) → Method 2 → Creates own detailed spec → Implementation
+- Level 3 (optimized spec) → Method 2 → Creates own detailed spec (or skips?) → Implementation
+
+**Question**: Does Method 2 incorporate/ignore/duplicate the given specification?
+
+**Risk**: Results may show no difference for Method 2 across prompt levels.
+
+---
+
+## Alternative Experimental Designs
+
+### Option A: Multi-Domain Validation (RECOMMENDED)
+Instead of re-running haikus with different specs:
+- Run 1.609 Intent Classifier with 2 prompt levels (baseline vs optimized)
+- Test if haiku prompt principles generalize to analytical tasks
+- More efficient: 2×4 = 8 implementations instead of 4×4 = 16
+
+### Option B: Extract Universal Principles First
+- Define what "good prompt" means (structure, examples, meta-structure, quality criteria)
+- Test these principles on NEW domain (not haiku)
+- Validate principles generalize before claiming universality
+
+### Option C: Proceed As-Is (NOT RECOMMENDED)
+- Accept we're testing task specification quality (Variable A)
+- Rename experiment to reflect actual test
+- Acknowledge domain-specificity limitation
+- Execute 16 implementations knowing results may not validate Finding #09
+
+---
+
+## Recommendation
+
+**SKIP THIS EXPERIMENT** in favor of:
+- **Experiment 1.609**: Intent Classifier with embedded prompt quality study
+- Tests domain generalization (creative → analytical)
+- More efficient (8 implementations vs 16)
+- Produces new useful tool
+- Cleaner experimental design
+
+**After 1.609 completes**: Evaluate if Finding #09 validated, refined, or rejected.
+
+---
+
+## Purpose (Original - May Not Be Valid)
 
 **Validate Finding #09**: "Prompt Engineering as Force Multiplier"
 
 This experiment provides controlled validation of the discovery from 1.608 Run 4 that optimized prompts improve both development speed (22-36%) and code quality (+1 to +7 points) across all methodologies.
 
 **Current Status of Finding #09**: Moderate-High confidence (exploratory pivot, needs proper validation)
+**Critical Gap**: Evidence only from creative/poetry domain, generalization unproven
 
 ---
 
