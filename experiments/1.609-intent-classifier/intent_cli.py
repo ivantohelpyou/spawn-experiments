@@ -123,13 +123,19 @@ class IntentClassifierCLI:
 
         print("─"*60 + "\n")
 
-    def interactive_mode(self, intents: Optional[List[str]] = None):
+    def interactive_mode(self, intents: Optional[List[str]] = None, use_real_llm: bool = True):
         """Run in interactive mode."""
         print("\n" + "="*60)
         print("INTENT CLASSIFIER CLI - Interactive Mode")
         print("="*60)
         print("\nUsing: Level A Method 4 (Adaptive TDD)")
-        print("Mode: Demo (mock LLM for fast testing)")
+        print(f"Mode: {'Real Ollama LLM' if use_real_llm else 'Demo (mock LLM)'}")
+
+        if use_real_llm:
+            print("\n⚠️  Note: Requires Ollama running with llama3.2 model")
+            print("   Start Ollama: ollama serve")
+            print("   Pull model: ollama pull llama3.2")
+
         print("\nCommands:")
         print("  quit, exit, q - Exit")
         print("  help, h       - Show help")
@@ -180,7 +186,7 @@ class IntentClassifierCLI:
                     continue
 
                 # Classify
-                result = self.classify(query, intents, verbose=False, use_real_llm=False)
+                result = self.classify(query, intents, verbose=False, use_real_llm=use_real_llm)
                 self.print_result(query, intents, result, verbose=False)
 
             except KeyboardInterrupt:
@@ -282,14 +288,17 @@ Examples:
     )
 
     parser.add_argument(
-        "--real-llm",
+        "--mock",
         action="store_true",
-        help="Use real Ollama LLM (requires ollama running)"
+        help="Use mock LLM (demo mode, no Ollama required)"
     )
 
     args = parser.parse_args()
 
     cli = IntentClassifierCLI()
+
+    # Use real LLM by default, mock only if --mock flag is set
+    use_real_llm = not args.mock
 
     if args.batch:
         cli.batch_mode(args.batch, args.output)
@@ -297,18 +306,18 @@ Examples:
         intents = None
         if args.intents:
             intents = [i.strip() for i in args.intents.split(",")]
-        cli.interactive_mode(intents)
+        cli.interactive_mode(intents, use_real_llm=use_real_llm)
     elif args.query:
         if not args.intents:
             print("❌ Error: --intents required when using --query")
             sys.exit(1)
 
         intents = [i.strip() for i in args.intents.split(",")]
-        result = cli.classify(args.query, intents, args.verbose, args.real_llm)
+        result = cli.classify(args.query, intents, args.verbose, use_real_llm)
         cli.print_result(args.query, intents, result, args.verbose)
     else:
-        # Default to interactive mode
-        cli.interactive_mode()
+        # Default to interactive mode with real LLM
+        cli.interactive_mode(use_real_llm=use_real_llm)
 
 
 if __name__ == "__main__":
