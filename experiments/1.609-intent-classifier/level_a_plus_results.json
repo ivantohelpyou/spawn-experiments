@@ -1,0 +1,112 @@
+{
+  "total": 60,
+  "correct": 55,
+  "incorrect": 5,
+  "errors": 0,
+  "by_category": {
+    "clear": {
+      "correct": 49,
+      "total": 51,
+      "accuracy": 0.9607843137254902
+    },
+    "ambiguous": {
+      "correct": 6,
+      "total": 8,
+      "accuracy": 0.75
+    },
+    "edge": {
+      "correct": 0,
+      "total": 1,
+      "accuracy": 0.0
+    }
+  },
+  "by_intent": {
+    "weather": {
+      "correct": 10,
+      "total": 10,
+      "confused_with": {},
+      "accuracy": 1.0
+    },
+    "todo_add": {
+      "correct": 9,
+      "total": 9,
+      "confused_with": {},
+      "accuracy": 1.0
+    },
+    "search": {
+      "correct": 10,
+      "total": 11,
+      "confused_with": {
+        "todo_list": 1
+      },
+      "accuracy": 0.9090909090909091
+    },
+    "todo_list": {
+      "correct": 9,
+      "total": 10,
+      "confused_with": {
+        "calendar": 1
+      },
+      "accuracy": 0.9
+    },
+    "calendar": {
+      "correct": 8,
+      "total": 10,
+      "confused_with": {
+        "todo_list": 2
+      },
+      "accuracy": 0.8
+    },
+    "chat": {
+      "correct": 9,
+      "total": 10,
+      "confused_with": {
+        "search": 1
+      },
+      "accuracy": 0.9
+    }
+  },
+  "failures": [
+    {
+      "id": 28,
+      "query": "What's my schedule?",
+      "expected": "todo_list",
+      "predicted": "calendar",
+      "confidence": 0.95,
+      "category": "ambiguous"
+    },
+    {
+      "id": 35,
+      "query": "Am I free on Friday afternoon?",
+      "expected": "calendar",
+      "predicted": "todo_list",
+      "confidence": 0.95,
+      "category": "clear"
+    },
+    {
+      "id": 37,
+      "query": "What's on today?",
+      "expected": "calendar",
+      "predicted": "todo_list",
+      "confidence": 0.95,
+      "category": "ambiguous"
+    },
+    {
+      "id": 46,
+      "query": "What time does the store close?",
+      "expected": "search",
+      "predicted": "todo_list",
+      "confidence": 0.95,
+      "category": "clear"
+    },
+    {
+      "id": 60,
+      "query": "What is the meaning of life?",
+      "expected": "chat",
+      "predicted": "search",
+      "confidence": 0.9,
+      "category": "edge"
+    }
+  ],
+  "accuracy": 0.9166666666666666
+}

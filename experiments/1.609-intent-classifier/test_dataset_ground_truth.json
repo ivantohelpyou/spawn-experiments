@@ -1,0 +1,505 @@
+{
+  "metadata": {
+    "created": "2025-10-06",
+    "purpose": "Ground truth dataset for intent classifier accuracy evaluation",
+    "total_queries": 60,
+    "intents": ["weather", "todo_add", "todo_list", "calendar", "search", "chat"],
+    "distribution": {
+      "clear": 36,
+      "ambiguous": 18,
+      "edge": 6
+    }
+  },
+  "test_cases": [
+    {
+      "id": 1,
+      "query": "What's the weather like today?",
+      "expected_intent": "weather",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": [],
+      "notes": "Unambiguous weather query"
+    },
+    {
+      "id": 2,
+      "query": "Is it going to rain tomorrow?",
+      "expected_intent": "weather",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 3,
+      "query": "How hot will it be this weekend?",
+      "expected_intent": "weather",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 4,
+      "query": "Will there be snow on Friday?",
+      "expected_intent": "weather",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 5,
+      "query": "What's the forecast for next week?",
+      "expected_intent": "weather",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 6,
+      "query": "Is it raining outside?",
+      "expected_intent": "weather",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 7,
+      "query": "What's the temperature right now?",
+      "expected_intent": "weather",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 8,
+      "query": "Should I bring an umbrella?",
+      "expected_intent": "weather",
+      "confidence": "medium",
+      "category": "ambiguous",
+      "alternative_intents": ["chat"],
+      "notes": "Implicit weather query"
+    },
+    {
+      "id": 9,
+      "query": "Is it sunny?",
+      "expected_intent": "weather",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 10,
+      "query": "Check the weather",
+      "expected_intent": "weather",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 11,
+      "query": "Add buy milk to my list",
+      "expected_intent": "todo_add",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 12,
+      "query": "Remind me to call mom tomorrow",
+      "expected_intent": "todo_add",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 13,
+      "query": "Create a task for laundry",
+      "expected_intent": "todo_add",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 14,
+      "query": "I need to remember to water the plants",
+      "expected_intent": "todo_add",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 15,
+      "query": "Put exercise on my todo list",
+      "expected_intent": "todo_add",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 16,
+      "query": "Don't let me forget to submit the report",
+      "expected_intent": "todo_add",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 17,
+      "query": "Can you find me something to eat?",
+      "expected_intent": "search",
+      "confidence": "medium",
+      "category": "ambiguous",
+      "alternative_intents": ["todo_add"],
+      "notes": "Key test case - 'find' suggests search, not task creation"
+    },
+    {
+      "id": 18,
+      "query": "Remind me to bake cookies",
+      "expected_intent": "todo_add",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 19,
+      "query": "Add write email to Jane",
+      "expected_intent": "todo_add",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 20,
+      "query": "New task: finish presentation",
+      "expected_intent": "todo_add",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 21,
+      "query": "Show me my tasks",
+      "expected_intent": "todo_list",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 22,
+      "query": "What's on my todo list?",
+      "expected_intent": "todo_list",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 23,
+      "query": "List all my reminders",
+      "expected_intent": "todo_list",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 24,
+      "query": "What do I need to do today?",
+      "expected_intent": "todo_list",
+      "confidence": "medium",
+      "category": "ambiguous",
+      "alternative_intents": ["calendar"],
+      "notes": "Could be tasks or calendar events"
+    },
+    {
+      "id": 25,
+      "query": "Show my pending tasks",
+      "expected_intent": "todo_list",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 26,
+      "query": "What's on the list?",
+      "expected_intent": "todo_list",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 27,
+      "query": "Display my todos",
+      "expected_intent": "todo_list",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 28,
+      "query": "What's my schedule?",
+      "expected_intent": "todo_list",
+      "confidence": "medium",
+      "category": "ambiguous",
+      "alternative_intents": ["calendar"],
+      "notes": "Could mean tasks or calendar, but 'schedule' slightly favors calendar"
+    },
+    {
+      "id": 29,
+      "query": "What tasks do I have?",
+      "expected_intent": "todo_list",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 30,
+      "query": "Read me my list",
+      "expected_intent": "todo_list",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 31,
+      "query": "Do I have any meetings today?",
+      "expected_intent": "calendar",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 32,
+      "query": "What's on my calendar for tomorrow?",
+      "expected_intent": "calendar",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 33,
+      "query": "When is my next appointment?",
+      "expected_intent": "calendar",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 34,
+      "query": "Show me my schedule for next week",
+      "expected_intent": "calendar",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 35,
+      "query": "Am I free on Friday afternoon?",
+      "expected_intent": "calendar",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 36,
+      "query": "What time is my dentist appointment?",
+      "expected_intent": "calendar",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 37,
+      "query": "What's on today?",
+      "expected_intent": "calendar",
+      "confidence": "medium",
+      "category": "ambiguous",
+      "alternative_intents": ["todo_list"],
+      "notes": "Could be calendar events or tasks"
+    },
+    {
+      "id": 38,
+      "query": "Check my calendar",
+      "expected_intent": "calendar",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 39,
+      "query": "What's happening tomorrow?",
+      "expected_intent": "calendar",
+      "confidence": "medium",
+      "category": "ambiguous",
+      "alternative_intents": ["weather", "search"],
+      "notes": "Could be calendar, weather, or general search"
+    },
+    {
+      "id": 40,
+      "query": "Do I have any events this week?",
+      "expected_intent": "calendar",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 41,
+      "query": "Search for best pizza near me",
+      "expected_intent": "search",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 42,
+      "query": "Find information about the Eiffel Tower",
+      "expected_intent": "search",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 43,
+      "query": "Look up the capital of France",
+      "expected_intent": "search",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 44,
+      "query": "Who won the game last night?",
+      "expected_intent": "search",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 45,
+      "query": "How do I make pasta?",
+      "expected_intent": "search",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 46,
+      "query": "What time does the store close?",
+      "expected_intent": "search",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 47,
+      "query": "Find me a good restaurant",
+      "expected_intent": "search",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 48,
+      "query": "Can you find me food?",
+      "expected_intent": "search",
+      "confidence": "medium",
+      "category": "ambiguous",
+      "alternative_intents": ["todo_add"],
+      "notes": "Similar to test case #17 - find = search"
+    },
+    {
+      "id": 49,
+      "query": "Where can I buy shoes?",
+      "expected_intent": "search",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 50,
+      "query": "Tell me about quantum physics",
+      "expected_intent": "search",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 51,
+      "query": "Hey there!",
+      "expected_intent": "chat",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 52,
+      "query": "How are you doing?",
+      "expected_intent": "chat",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 53,
+      "query": "Let's talk",
+      "expected_intent": "chat",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 54,
+      "query": "What's up?",
+      "expected_intent": "chat",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 55,
+      "query": "Tell me a joke",
+      "expected_intent": "chat",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 56,
+      "query": "I'm feeling sad today",
+      "expected_intent": "chat",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 57,
+      "query": "Good morning!",
+      "expected_intent": "chat",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 58,
+      "query": "How'm I doin?",
+      "expected_intent": "chat",
+      "confidence": "medium",
+      "category": "ambiguous",
+      "alternative_intents": [],
+      "notes": "Colloquial phrasing, conversational"
+    },
+    {
+      "id": 59,
+      "query": "Thanks for your help",
+      "expected_intent": "chat",
+      "confidence": "high",
+      "category": "clear",
+      "alternative_intents": []
+    },
+    {
+      "id": 60,
+      "query": "What is the meaning of life?",
+      "expected_intent": "chat",
+      "confidence": "medium",
+      "category": "edge",
+      "alternative_intents": ["search"],
+      "notes": "Philosophical question - could be search or chat"
+    }
+  ]
+}

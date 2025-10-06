@@ -197,3 +197,7 @@ design/
 
 # Advanced framework docs (for private development)
 # META_PROMPT_GENERATOR.md - Keep this public as it's valuable for replication
+
+# Production code extracted from experiments (private only, not for public repo)
+/production/
+production/

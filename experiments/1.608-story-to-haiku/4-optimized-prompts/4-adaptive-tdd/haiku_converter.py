@@ -98,17 +98,42 @@ SYLLABLE COUNTING:
 - Verify your counts before finalizing
 - Each line MUST have the exact syllable count specified
 
-EXAMPLE FORMAT:
-Story: "On a foggy morning, an old fisherman cast his net into the sea"
-Haiku:
+EXAMPLE FORMATS:
+
+Example 1:
+Story: "The sun rose over the mountain, warming the valley below"
 {{
   "lines": [
-    "Fog wraps the shoreline",
-    "Old hands cast nets through the mist",
-    "Sea holds its secrets"
+    "Dawn breaks on the peak",
+    "Golden light spills down the slope",
+    "Valley warms below"
   ],
   "syllables": [5, 7, 5],
-  "essence": "The timeless ritual of fishing in mysterious morning fog"
+  "essence": "The transformative moment of sunrise"
+}}
+
+Example 2:
+Story: "A child laughed while playing in autumn leaves"
+{{
+  "lines": [
+    "Crisp leaves tumble down",
+    "Laughter rings through autumn air",
+    "Joy in simple things"
+  ],
+  "syllables": [5, 7, 5],
+  "essence": "The pure delight of play"
+}}
+
+Example 3 - Meta-structure:
+Story: [Any story about moment/theme X]
+{{
+  "lines": [
+    "[Image of X]",      // 5 syllables - concrete sensory detail
+    "[Action/depth of X]",  // 7 syllables - the heart of the moment
+    "[Reflection on X]"     // 5 syllables - emotional/universal truth
+  ],
+  "syllables": [5, 7, 5],
+  "essence": "[Core meaning of X]"
 }}
 
 Now create your haiku, returning ONLY valid JSON in the format above."""

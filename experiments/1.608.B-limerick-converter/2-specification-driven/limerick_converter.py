@@ -260,12 +260,29 @@ LIMERICK RULES:
 5. Capture the essence of the story
 6. Typically humorous or clever tone
 
-EXAMPLE STRUCTURE:
-Line 1: "A programmer stayed up at night," (9 syllables) - A rhyme
-Line 2: "Debugging code was their fight," (8 syllables) - A rhyme
-Line 3: "Found one missing mark," (5 syllables) - B rhyme
-Line 4: "A semicolon stark," (6 syllables) - B rhyme
-Line 5: "Then slept with relief and delight." (9 syllables) - A rhyme
+EXAMPLE STRUCTURES:
+
+Example 1 - Weather theme:
+Story: "The clouds gathered and rain began to fall"
+Line 1: "The sky grew dark as clouds rolled in," (8 syllables) - A
+Line 2: "Droplets fell upon my skin," (7 syllables) - A
+Line 3: "Thunder echoed loud," (5 syllables) - B
+Line 4: "Beneath the cloud," (4 syllables) - B
+Line 5: "The storm began with quite a din." (8 syllables) - A
+
+Example 2 - Travel theme:
+Story: "A person took a journey to see new places"
+Line 1: "A traveler set out one day," (8 syllables) - A
+Line 2: "To wander lands so far away," (8 syllables) - A
+Line 3: "New sights to explore," (5 syllables) - B
+Line 4: "Each distant shore," (4 syllables) - B
+Line 5: "Adventures found along the way." (8 syllables) - A
+
+Example 3 - Meta-structure:
+Story: [Any story about topic X]
+Line 1-2: Introduce X (8-9 syllables each, rhyme together)
+Line 3-4: Key detail about X (5-6 syllables each, rhyme together)
+Line 5: Conclude X (8-9 syllables, rhymes with lines 1-2)
 
 STORY:
 {story}

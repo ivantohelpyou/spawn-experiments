@@ -168,6 +168,20 @@ RULES:
 - Use poetic language
 - Output only the poem, no explanations
 
+EXAMPLES:
+
+Example 1 - Simple statement:
+Prose: "The day began with clear skies and warm air"
+Iambic: "The day began with skies of clearest blue"
+
+Example 2 - Narrative:
+Prose: "She walked along the path through the garden"
+Iambic: "She walked along the pathway through the garden"
+
+Example 3 - Meta-structure:
+Prose: [Any prose about X]
+Iambic: [Express X in 10-syllable lines with da-DUM rhythm]
+
 PROSE:
 {text}
 

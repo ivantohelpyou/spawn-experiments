@@ -1,0 +1,323 @@
+{
+  "level_a": {
+    "total": 60,
+    "correct": 46,
+    "incorrect": 14,
+    "errors": 0,
+    "by_category": {
+      "clear": {
+        "correct": 42,
+        "total": 51,
+        "accuracy": 0.8235294117647058
+      },
+      "ambiguous": {
+        "correct": 4,
+        "total": 8,
+        "accuracy": 0.5
+      },
+      "edge": {
+        "correct": 0,
+        "total": 1,
+        "accuracy": 0.0
+      }
+    },
+    "by_intent": {
+      "weather": {
+        "correct": 10,
+        "total": 10,
+        "confused_with": {},
+        "accuracy": 1.0
+      },
+      "todo_add": {
+        "correct": 9,
+        "total": 9,
+        "confused_with": {},
+        "accuracy": 1.0
+      },
+      "search": {
+        "correct": 6,
+        "total": 11,
+        "confused_with": {
+          "todo_add": 5
+        },
+        "accuracy": 0.5454545454545454
+      },
+      "todo_list": {
+        "correct": 10,
+        "total": 10,
+        "confused_with": {},
+        "accuracy": 1.0
+      },
+      "calendar": {
+        "correct": 3,
+        "total": 10,
+        "confused_with": {
+          "todo_list": 6,
+          "todo_add": 1
+        },
+        "accuracy": 0.3
+      },
+      "chat": {
+        "correct": 8,
+        "total": 10,
+        "confused_with": {
+          "search": 2
+        },
+        "accuracy": 0.8
+      }
+    },
+    "failures": [
+      {
+        "id": 17,
+        "query": "Can you find me something to eat?",
+        "expected": "search",
+        "predicted": "todo_add",
+        "confidence": 0.95,
+        "category": "ambiguous"
+      },
+      {
+        "id": 31,
+        "query": "Do I have any meetings today?",
+        "expected": "calendar",
+        "predicted": "todo_list",
+        "confidence": 0.95,
+        "category": "clear"
+      },
+      {
+        "id": 33,
+        "query": "When is my next appointment?",
+        "expected": "calendar",
+        "predicted": "todo_list",
+        "confidence": 0.95,
+        "category": "clear"
+      },
+      {
+        "id": 35,
+        "query": "Am I free on Friday afternoon?",
+        "expected": "calendar",
+        "predicted": "todo_list",
+        "confidence": 0.95,
+        "category": "clear"
+      },
+      {
+        "id": 36,
+        "query": "What time is my dentist appointment?",
+        "expected": "calendar",
+        "predicted": "todo_add",
+        "confidence": 0.95,
+        "category": "clear"
+      },
+      {
+        "id": 37,
+        "query": "What's on today?",
+        "expected": "calendar",
+        "predicted": "todo_list",
+        "confidence": 0.95,
+        "category": "ambiguous"
+      },
+      {
+        "id": 39,
+        "query": "What's happening tomorrow?",
+        "expected": "calendar",
+        "predicted": "todo_list",
+        "confidence": 0.95,
+        "category": "ambiguous"
+      },
+      {
+        "id": 40,
+        "query": "Do I have any events this week?",
+        "expected": "calendar",
+        "predicted": "todo_list",
+        "confidence": 0.95,
+        "category": "clear"
+      },
+      {
+        "id": 44,
+        "query": "Who won the game last night?",
+        "expected": "search",
+        "predicted": "todo_add",
+        "confidence": 0.95,
+        "category": "clear"
+      },
+      {
+        "id": 45,
+        "query": "How do I make pasta?",
+        "expected": "search",
+        "predicted": "todo_add",
+        "confidence": 0.95,
+        "category": "clear"
+      },
+      {
+        "id": 46,
+        "query": "What time does the store close?",
+        "expected": "search",
+        "predicted": "todo_add",
+        "confidence": 0.95,
+        "category": "clear"
+      },
+      {
+        "id": 48,
+        "query": "Can you find me food?",
+        "expected": "search",
+        "predicted": "todo_add",
+        "confidence": 0.95,
+        "category": "ambiguous"
+      },
+      {
+        "id": 56,
+        "query": "I'm feeling sad today",
+        "expected": "chat",
+        "predicted": "search",
+        "confidence": 0.95,
+        "category": "clear"
+      },
+      {
+        "id": 60,
+        "query": "What is the meaning of life?",
+        "expected": "chat",
+        "predicted": "search",
+        "confidence": 0.95,
+        "category": "edge"
+      }
+    ],
+    "accuracy": 0.7666666666666667
+  },
+  "level_b": {
+    "total": 60,
+    "correct": 51,
+    "incorrect": 4,
+    "errors": 5,
+    "by_category": {
+      "clear": {
+        "correct": 45,
+        "total": 48,
+        "accuracy": 0.9375
+      },
+      "ambiguous": {
+        "correct": 5,
+        "total": 6,
+        "accuracy": 0.8333333333333334
+      },
+      "edge": {
+        "correct": 1,
+        "total": 1,
+        "accuracy": 1.0
+      }
+    },
+    "by_intent": {
+      "weather": {
+        "correct": 9,
+        "total": 9,
+        "confused_with": {},
+        "accuracy": 1.0
+      },
+      "todo_add": {
+        "correct": 8,
+        "total": 8,
+        "confused_with": {},
+        "accuracy": 1.0
+      },
+      "search": {
+        "correct": 7,
+        "total": 10,
+        "confused_with": {
+          "chat": 2,
+          "calendar": 1
+        },
+        "accuracy": 0.7
+      },
+      "todo_list": {
+        "correct": 9,
+        "total": 10,
+        "confused_with": {
+          "calendar": 1
+        },
+        "accuracy": 0.9
+      },
+      "calendar": {
+        "correct": 10,
+        "total": 10,
+        "confused_with": {},
+        "accuracy": 1.0
+      },
+      "chat": {
+        "correct": 8,
+        "total": 8,
+        "confused_with": {},
+        "accuracy": 1.0
+      }
+    },
+    "failures": [
+      {
+        "id": 6,
+        "query": "Is it raining outside?",
+        "expected": "weather",
+        "error": "Malformed LLM response: Expecting ',' delimiter: line 6 column 61 (char 143)",
+        "category": "clear"
+      },
+      {
+        "id": 12,
+        "query": "Remind me to call mom tomorrow",
+        "expected": "todo_add",
+        "error": "Malformed LLM response: Expecting ',' delimiter: line 5 column 74 (char 166)",
+        "category": "clear"
+      },
+      {
+        "id": 28,
+        "query": "What's my schedule?",
+        "expected": "todo_list",
+        "predicted": "calendar",
+        "confidence": 0.85,
+        "category": "ambiguous"
+      },
+      {
+        "id": 45,
+        "query": "How do I make pasta?",
+        "expected": "search",
+        "predicted": "chat",
+        "confidence": 0.9,
+        "category": "clear"
+      },
+      {
+        "id": 46,
+        "query": "What time does the store close?",
+        "expected": "search",
+        "predicted": "calendar",
+        "confidence": 0.85,
+        "category": "clear"
+      },
+      {
+        "id": 48,
+        "query": "Can you find me food?",
+        "expected": "search",
+        "error": "Malformed LLM response: Expecting ',' delimiter: line 5 column 102 (char 165)",
+        "category": "ambiguous"
+      },
+      {
+        "id": 50,
+        "query": "Tell me about quantum physics",
+        "expected": "search",
+        "predicted": "chat",
+        "confidence": 0.99,
+        "category": "clear"
+      },
+      {
+        "id": 57,
+        "query": "Good morning!",
+        "expected": "chat",
+        "error": "Malformed LLM response: Expecting value: line 1 column 1 (char 0)",
+        "category": "clear"
+      },
+      {
+        "id": 58,
+        "query": "How'm I doin?",
+        "expected": "chat",
+        "error": "Malformed LLM response: Expecting value: line 1 column 1 (char 0)",
+        "category": "ambiguous"
+      }
+    ],
+    "accuracy": 0.85
+  },
+  "test_dataset": "test_dataset_ground_truth.json",
+  "timestamp": "2025-10-06"
+}
