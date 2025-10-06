@@ -4,9 +4,9 @@
 > **Results**: Prompt engineering = 22-36% speed gain; Monte Carlo sampling = 20% quality gain
 > **Research Integrity**: Rejected invalid Finding 11 (N=1, random variation)
 
-> **NEXT**: Experiment 1.608.C (Progressive Prompt Enhancement) - Proper validation study
-> **Goal**: Validate prompt engineering finding with controlled design (4 prompt levels × 4 methods)
-> **Note**: 1.609 remains Intent Classifier per OLLAMA_EXPERIMENTS_SERIES.md
+> **NEXT**: Experiment 1.609 (Intent Classifier + Finding #09 Validation)
+> **Goal**: Build intent classifier while testing prompt engineering domain generalization (2 levels × 4 methods = 8 implementations)
+> **Note**: 1.608.C placed ON HOLD due to design issues (conflates task spec quality vs LLM prompt quality)
 
 > **NEW**: Reorganized with hierarchical numbering system (T.DCC format)
 > See [EXPERIMENT_NUMBERING_SYSTEM.md](EXPERIMENT_NUMBERING_SYSTEM.md) for complete mapping
