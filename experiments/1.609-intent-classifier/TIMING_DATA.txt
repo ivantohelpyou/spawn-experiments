@@ -1,0 +1,27 @@
+# Experiment 1.609 - Intent Classifier Timing Results
+
+## Level A (Baseline Prompts)
+Method 1: 3m 50s (230 seconds)
+Method 2: 5m 49s (349 seconds) 
+Method 3: 7m 56s (476 seconds)
+Method 4: 3m 52s (232 seconds)
+
+## Level B (Optimized Prompts)
+Method 1: 5m 24s (324 seconds)
+Method 2: 8m 8s (488 seconds)
+Method 3: 7m 49s (469 seconds)
+Method 4: 6m 1s (361 seconds)
+
+## Analysis
+
+### Speed Comparison (Level B vs Level A)
+Method 1: 324s vs 230s = +94s (+40.9% SLOWER)
+Method 2: 488s vs 349s = +139s (+39.8% SLOWER)
+Method 3: 469s vs 476s = -7s (-1.5% FASTER)
+Method 4: 361s vs 232s = +129s (+55.6% SLOWER)
+
+### Finding #09 Validation Result
+Expected: Level B should be 20-35% FASTER
+Actual: Level B was 1.5% to 55.6% SLOWER
+
+**CONCLUSION: Finding #09 DOES NOT VALIDATE for analytical tasks (classification)**

@@ -1,0 +1,177 @@
+{
+  "test_queries": [
+    {
+      "id": 1,
+      "query": "What's the weather like today?",
+      "domain": "weather",
+      "expected_intent": "weather",
+      "entities": {"time": "today"}
+    },
+    {
+      "id": 2,
+      "query": "Will it rain tomorrow?",
+      "domain": "weather",
+      "expected_intent": "weather",
+      "entities": {"time": "tomorrow", "condition": "rain"}
+    },
+    {
+      "id": 3,
+      "query": "How hot will it be this weekend?",
+      "domain": "weather",
+      "expected_intent": "weather",
+      "entities": {"time": "weekend", "attribute": "temperature"}
+    },
+    {
+      "id": 4,
+      "query": "Is there a storm coming?",
+      "domain": "weather",
+      "expected_intent": "weather",
+      "entities": {"condition": "storm"}
+    },
+    {
+      "id": 5,
+      "query": "Add buy milk to my todo list",
+      "domain": "task_management",
+      "expected_intent": "todo_add",
+      "entities": {"task": "buy milk"}
+    },
+    {
+      "id": 6,
+      "query": "Show me my tasks for today",
+      "domain": "task_management",
+      "expected_intent": "todo_list",
+      "entities": {"time": "today"}
+    },
+    {
+      "id": 7,
+      "query": "Mark exercise as done",
+      "domain": "task_management",
+      "expected_intent": "todo_complete",
+      "entities": {"task": "exercise"}
+    },
+    {
+      "id": 8,
+      "query": "Remind me to call mom tomorrow",
+      "domain": "task_management",
+      "expected_intent": "reminder",
+      "entities": {"task": "call mom", "time": "tomorrow"}
+    },
+    {
+      "id": 9,
+      "query": "What time is it?",
+      "domain": "calendar_time",
+      "expected_intent": "time",
+      "entities": {}
+    },
+    {
+      "id": 10,
+      "query": "Do I have any meetings today?",
+      "domain": "calendar_time",
+      "expected_intent": "calendar",
+      "entities": {"time": "today", "event_type": "meetings"}
+    },
+    {
+      "id": 11,
+      "query": "Set an alarm for 7am",
+      "domain": "calendar_time",
+      "expected_intent": "alarm",
+      "entities": {"time": "7am"}
+    },
+    {
+      "id": 12,
+      "query": "When is my next appointment?",
+      "domain": "calendar_time",
+      "expected_intent": "calendar",
+      "entities": {"event_type": "appointment"}
+    },
+    {
+      "id": 13,
+      "query": "Search for best pizza near me",
+      "domain": "search",
+      "expected_intent": "search",
+      "entities": {"query": "best pizza", "location": "near me"}
+    },
+    {
+      "id": 14,
+      "query": "Tell me about the Eiffel Tower",
+      "domain": "search",
+      "expected_intent": "search",
+      "entities": {"topic": "Eiffel Tower"}
+    },
+    {
+      "id": 15,
+      "query": "Who won the game last night?",
+      "domain": "search",
+      "expected_intent": "search",
+      "entities": {"topic": "game", "time": "last night"}
+    },
+    {
+      "id": 16,
+      "query": "How do I make pasta?",
+      "domain": "search",
+      "expected_intent": "search",
+      "entities": {"topic": "make pasta", "type": "how-to"}
+    },
+    {
+      "id": 17,
+      "query": "Set something for tomorrow",
+      "domain": "ambiguous",
+      "expected_intent": "reminder",
+      "note": "Ambiguous - could be alarm, reminder, calendar, todo"
+    },
+    {
+      "id": 18,
+      "query": "Update that thing",
+      "domain": "ambiguous",
+      "expected_intent": null,
+      "note": "Very ambiguous - unclear intent"
+    },
+    {
+      "id": 19,
+      "query": "Turn it on",
+      "domain": "ambiguous",
+      "expected_intent": null,
+      "note": "Context-dependent - needs clarification"
+    },
+    {
+      "id": 20,
+      "query": "",
+      "domain": "edge_case",
+      "expected_intent": null,
+      "note": "Empty query - should error"
+    }
+  ],
+  "intent_taxonomies": {
+    "personal_assistant": [
+      "weather",
+      "calendar",
+      "todo_add",
+      "todo_list",
+      "todo_complete",
+      "reminder",
+      "alarm",
+      "time",
+      "search",
+      "chat"
+    ],
+    "smart_home": [
+      "lights_on",
+      "lights_off",
+      "temperature_set",
+      "security_arm",
+      "security_disarm",
+      "media_play",
+      "media_stop",
+      "schedule_view"
+    ],
+    "ecommerce": [
+      "search_product",
+      "add_to_cart",
+      "view_cart",
+      "checkout",
+      "track_order",
+      "customer_support",
+      "browse_deals"
+    ]
+  }
+}
