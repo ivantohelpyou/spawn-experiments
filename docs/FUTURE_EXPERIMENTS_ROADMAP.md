@@ -1,11 +1,14 @@
 # Future Experiments Roadmap - Hierarchical System (T.DCC)
 
-> **LATEST**: Experiment 1.608 (Story-to-Haiku) completed with **2 validated findings**
-> **Results**: Prompt engineering = 22-36% speed gain; Monte Carlo sampling = 20% quality gain
-> **Research Integrity**: Rejected invalid Finding 11 (N=1, random variation)
+> **LATEST**: Experiment 1.609 (Intent Classifier) completed - **Finding #09 REVISED**
+> **Results**: Prompt engineering is **domain-specific, not universal** - works for creative tasks (+22-36% speed) but FAILS for analytical tasks (-34% speed)
+> **Breakthrough**: Level A+ hybrid classifier achieved 91.7% accuracy (beats both baseline and optimized prompts)
+> **Key Discovery**: Code quality metrics ≠ classification accuracy - need separate output quality evaluation
 
-> **NEXT**: Experiment 1.609 (Intent Classifier + Finding #09 Validation)
-> **Goal**: Build intent classifier while testing prompt engineering domain generalization (2 levels × 4 methods = 8 implementations)
+> **NEXT**: See [CODE_GENERATION_TAXONOMY.md](CODE_GENERATION_TAXONOMY.md) for comprehensive coverage analysis and experiment priorities
+> **CRITICAL GAP**: Library wrappers (N=0) - spawn-solutions has 16 library discoveries, zero methodology tests
+> **START HERE**: Experiment 1.610 - Library Wrapper: Text Processing (FastText/scikit-learn)
+> **GOAL**: Enable spawn-solutions to generate reference implementations for discovered libraries
 > **Note**: 1.608.C placed ON HOLD due to design issues (conflates task spec quality vs LLM prompt quality)
 
 > **NEW**: Reorganized with hierarchical numbering system (T.DCC format)
@@ -28,13 +31,24 @@
 12. **1.502** - URL Validator (Input Validation) - ✅ **COMPLETE** - 32.3X over-engineering discovered!
 13. **1.503** - File Path Validator + Competition Injection - ✅ **COMPLETE** - 🚨 **BREAKTHROUGH: Reversible over-engineering proven!**
 14. **1.504** - Date Format Validator + V4 Framework Enhancement - ✅ **COMPLETE** - 🔮 **BREAKTHROUGH: AI bias detection via prediction accountability!**
+15. **1.505** - JSON Schema Validator - ✅ **COMPLETE** - 3.1X complexity, V4.1 confirmed optimal
+16. **1.608** - Story-to-Haiku Converter (LLM Series) - ✅ **COMPLETE** - Prompt engineering + Monte Carlo sampling validated
+17. **1.608.A** - Story-to-Iambic-Pentameter (LLM Series) - ✅ **COMPLETE** - Method 2 optimal for LLM tasks
+18. **1.608.B** - Story-to-Limerick (LLM Series) - ✅ **COMPLETE** - Poetry generation methodology comparison
+19. **1.609** - Intent Classifier (LLM Series + Finding #09 Validation) - ✅ **COMPLETE** - 🎯 **BREAKTHROUGH: Finding #09 domain-specificity proven! 91.7% accuracy Level A+ hybrid classifier**
+20. **2.505** - JSON Schema Validator CLI - ✅ **COMPLETE** - 0% component discovery baseline
+21. **2.505.1** - Guided Component Discovery + External Libraries - ✅ **COMPLETE** - 100% discovery with awareness, 8-method study
+22. **2.505.2** - Severed Branch Timing - ✅ **COMPLETE** - Multi-variable design with component discovery
 
 *Legacy numbers: 002→1.201.0, 006→1.203.0, 007→1.301(STOPPED), 008→1.302.0, 009→1.102.0, 010→1.401.0, 011→1.205.0, 012→1.101.0, 013→1.103.0, 014→1.104.0*
 
 ### Key Insights Discovered
-- **🔍 LATEST: Component Discovery Needs Awareness**: Agents require explicit hints about available components (2.505/2.505.1)
-- **⚖️ LATEST: External Library Trade-off**: 70% time increase for richer features, challenges speed assumptions (Method 1E)
-- **🎯 LATEST: Integration Pattern Consistency**: Methodologies integrate components in characteristic ways (fallback, registry, direct, strategic)
+- **🎯 LATEST: Finding #09 Domain-Specificity Proven**: Prompt engineering is NOT universal - works for creative tasks (+22-36% speed) but FAILS for analytical tasks (-34% speed). ROI is task-dependent (1.609)
+- **🏆 LATEST: Hybrid Prompts Beat Extremes**: Level A+ (91.7% accuracy) beats both baseline Level A (76.7%) and optimized Level B (85.0%) by combining descriptions + simple parsing (1.609)
+- **📊 LATEST: Code Quality ≠ Output Quality**: Engineering metrics (architecture, tests, docs) don't measure ML performance (accuracy, precision). Need separate evaluation frameworks (1.609)
+- **🔍 Component Discovery Needs Awareness**: Agents require explicit hints about available components (2.505/2.505.1)
+- **⚖️ External Library Trade-off**: 70% time increase for richer features, challenges speed assumptions (Method 1E)
+- **🎯 Integration Pattern Consistency**: Methodologies integrate components in characteristic ways (fallback, registry, direct, strategic)
 - **🔮 NEW: V4 Framework Enhancement Success**: Enhanced framework with prediction accountability reveals AI biases
 - **🏆 NEW: Method 4 V4.1 Adaptive TDD Breakthrough**: Optimal balance (4m dev, 1M+ val/sec, strategic validation)
 - **📊 NEW: AI Bias Detection via Predictions**: Systematic underestimation of simple approaches, overestimation of specification complexity

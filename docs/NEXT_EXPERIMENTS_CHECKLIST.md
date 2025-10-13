@@ -1,0 +1,313 @@
+# Next Experiments Checklist - Pushbutton Ready
+
+**Purpose**: Strengthen methodology framework with strategic experiments that fill critical gaps
+
+**Status**: Updated 2025-10-12 after 1.609 completion
+
+---
+
+## How to Use This Checklist
+
+1. Pick the **first unchecked HIGH PRIORITY** experiment
+2. Execute using standard 4-methodology parallel approach
+3. Check it off when complete
+4. Update findings in this document
+
+**Time per experiment**: 2-4 hours (parallel execution)
+
+---
+
+## 🔴 HIGH PRIORITY - Critical Framework Gaps
+
+These experiments directly strengthen spawn-solutions integration by mapping methodology patterns to common library integration tasks.
+
+### Library Wrapper Methodology (PARTIALLY ADDRESSED)
+
+**Context**: spawn-solutions has 16 library discoveries. We now have 2 library wrapper experiments (PROVISIONAL). Need 1-3 more for ROBUST confidence.
+
+- [x] **1.610 - Library Wrapper: Text Processing** ✅ **COMPLETE**
+  - **Task**: Generate wrappers for FastText and scikit-learn
+  - **Tests**: 4 methodologies × 2 libraries = 8 implementations
+  - **Result**: Method 4 (Adaptive TDD) winner - 92-94/100 quality
+  - **Key finding**: Simple APIs harder to wrap (need defensive error handling)
+  - **Impact**: Established library wrapper methodology (PROVISIONAL)
+  - **Status**: Production wrappers copied to spawn-solutions 1.100
+
+- [ ] **1.611 - Library Wrapper: Time Series** (Strengthen pattern)
+  - **Task**: Generate Prophet wrapper
+  - **Tests**: 4 methodologies
+  - **Gap**: Need more library types for ROBUST confidence
+  - **Impact**: Time series common in spawn-solutions
+  - **Expected pattern**: Method 4 should win again
+
+- [ ] **1.612 - Library Wrapper: ML/Gradient Boosting** (Strengthen pattern)
+  - **Task**: Generate XGBoost wrapper
+  - **Tests**: 4 methodologies
+  - **Gap**: Complex ML API test
+  - **Impact**: HIGH - validates pattern on complex libraries
+  - **Expected pattern**: Method 4 consistent across complexity
+
+**After these 3 experiments**: Library wrapper methodology ROBUST (N=4), ready for all 16 spawn-solutions libraries
+
+---
+
+### LLM Domain Boundary (Strengthen Finding #09)
+
+**Context**: We know Method 2 works for creative tasks (+22-36% speed) and FAILS for analytical tasks (-34% speed). Need to map the boundary.
+
+- [ ] **1.613 - Text Summarization** (Analytical LLM)
+  - **Task**: Summarize articles/documents using LLM
+  - **Tests**: Creative vs extractive summarization
+  - **Gap**: Is summarization creative or analytical?
+  - **Impact**: Clarifies LLM task classification
+  - **Prompt level**: A (baseline) vs B (optimized)
+  - **Expected pattern**: Analytical → Method 4 optimal
+
+- [ ] **1.614 - Code Generation** (Creative or Analytical?)
+  - **Task**: Generate code from natural language specs
+  - **Tests**: Simple functions vs complex algorithms
+  - **Gap**: Where does code generation fall on spectrum?
+  - **Impact**: High - critical for spawn-solutions library wrappers
+  - **Prompt level**: A vs B
+  - **Expected pattern**: Simple=analytical, complex=creative?
+
+- [ ] **1.615 - Data Extraction** (Analytical LLM)
+  - **Task**: Extract structured data from unstructured text
+  - **Tests**: JSON extraction, entity recognition
+  - **Gap**: Confirm analytical pattern holds
+  - **Impact**: Common spawn-solutions use case
+  - **Prompt level**: A vs B
+  - **Expected pattern**: Analytical → Method 4 optimal, avoid Method 2
+
+- [ ] **1.616 - Story Generation** (Creative LLM)
+  - **Task**: Generate narrative stories from prompts
+  - **Tests**: Short stories with character/plot
+  - **Gap**: Confirm creative pattern holds beyond poetry
+  - **Impact**: Validates creative domain boundary
+  - **Prompt level**: A vs B
+  - **Expected pattern**: Creative → Method 2 optimal
+
+**After these 4 experiments**: Map clear LLM task taxonomy (creative vs analytical) with 8 data points (4 creative, 4 analytical)
+
+---
+
+### CLI Tool Diversity (Strengthen Component Discovery)
+
+**Context**: We have 3 CLI experiments but single domain (JSON validation). Need diverse tool types to validate component discovery patterns.
+
+- [ ] **2.506 - Configuration File Parser** (CLI Tool)
+  - **Task**: Parse YAML/JSON/INI config files
+  - **Tests**: With/without awareness of existing parsers
+  - **Gap**: Does component discovery generalize beyond validators?
+  - **Impact**: Common spawn-solutions pattern
+  - **Components available**: JSON validator, file path validator
+  - **Expected pattern**: 0% discovery without awareness, 100% with hint
+
+- [ ] **2.507 - Log File Analyzer** (CLI Tool)
+  - **Task**: Parse and analyze log files
+  - **Tests**: With/without awareness of text processing utils
+  - **Gap**: Cross-domain component reuse
+  - **Impact**: Validates component discovery across domains
+  - **Components available**: Validators, text processors
+  - **Expected pattern**: Component integration varies by methodology
+
+- [ ] **2.508 - Data Format Converter** (CLI Tool)
+  - **Task**: Convert between CSV/JSON/XML formats
+  - **Tests**: With/without awareness of existing validators
+  - **Gap**: Component composition patterns
+  - **Impact**: Common integration task
+  - **Components available**: JSON validator, file path validator
+  - **Expected pattern**: Strategic component selection emerges
+
+**After these 3 experiments**: Validate component discovery patterns across 6 CLI tools, 3 domains
+
+---
+
+## 🟡 MEDIUM PRIORITY - New Domain Coverage
+
+These experiments open new domains for spawn-solutions methodology recommendations.
+
+### API Integration Patterns
+
+**Context**: spawn-solutions has many API integration experiments (Stripe, payment processors, etc.). Zero methodology data for API wrappers.
+
+- [ ] **1.617 - REST API Client** (API Integration)
+  - **Task**: Build wrapper for public REST API (GitHub, Stripe, etc.)
+  - **Tests**: 4 methodologies
+  - **Gap**: No API integration methodology data
+  - **Impact**: CRITICAL - common spawn-solutions Tier 2/3 pattern
+  - **Expected pattern**: Simple wrapper → Method 4 (learned from library wrappers)
+
+- [ ] **1.618 - API Error Handling** (API Integration)
+  - **Task**: Robust error handling for external APIs
+  - **Tests**: Rate limits, retries, circuit breakers
+  - **Gap**: Error handling methodology for external services
+  - **Impact**: Production-critical pattern
+  - **Expected pattern**: Method 4 for strategic error handling
+
+- [ ] **1.619 - API Response Transformation** (API Integration)
+  - **Task**: Transform API responses to domain models
+  - **Tests**: Parsing, validation, mapping
+  - **Gap**: Data transformation methodology
+  - **Impact**: Every API integration needs this
+  - **Expected pattern**: Method 4 strategic validation
+
+**After these 3 experiments**: API integration methodology established (critical for spawn-solutions service evaluation)
+
+---
+
+### Database Integration
+
+**Context**: Zero database methodology experiments. Needed for spawn-solutions BaaS/PaaS guidance.
+
+- [ ] **1.630 - Database Query Builder** (DB Integration)
+  - **Task**: Safe SQL/NoSQL query construction
+  - **Tests**: 4 methodologies
+  - **Gap**: No database methodology data
+  - **Impact**: Common for spawn-solutions BaaS experiments
+  - **Expected pattern**: Method 4 (strategic validation for SQL injection)
+
+- [ ] **1.631 - ORM Model Wrapper** (DB Integration)
+  - **Task**: Create model layer over database
+  - **Tests**: SQLAlchemy, Prisma, or similar
+  - **Gap**: ORM abstraction methodology
+  - **Impact**: Standard pattern for BaaS integration
+  - **Expected pattern**: Method 2 or Method 4 for schema design
+
+**After these 2 experiments**: Database integration guidance for spawn-solutions BaaS experiments
+
+---
+
+## 🟢 LOWER PRIORITY - Advanced Patterns
+
+These are valuable but not blockers for spawn-solutions integration.
+
+### Hybrid Task Types
+
+- [ ] **1.640 - Code Review Assistant** (Hybrid: Analytical + Creative)
+  - **Task**: LLM-based code review with suggestions
+  - **Tests**: Does hybrid task benefit from optimized prompts?
+  - **Gap**: What about tasks with both analytical and creative components?
+  - **Expected pattern**: Unclear - depends on task balance
+
+- [ ] **1.641 - Technical Documentation Generator** (Hybrid)
+  - **Task**: Generate docs from code + creative explanations
+  - **Gap**: Another hybrid analytical/creative task
+  - **Expected pattern**: Unclear - needs investigation
+
+---
+
+### Real-Time / Performance-Critical
+
+- [ ] **1.650 - Streaming Data Processor** (Real-Time)
+  - **Task**: Process streaming data with time constraints
+  - **Gap**: Performance-critical methodology
+  - **Expected pattern**: Method 1 or Method 4 (speed critical)
+
+- [ ] **1.651 - Performance Optimization** (Performance-Critical)
+  - **Task**: Optimize existing code for speed
+  - **Gap**: Optimization-focused methodology
+  - **Expected pattern**: Method 4 adaptive approach
+
+---
+
+## 📊 Progress Tracking
+
+### Current Coverage (After 1.610)
+```
+✅ Input Validation: 5 experiments (ROBUST)
+✅ Simple Algorithms: 4 experiments (ADEQUATE)
+✅ Creative LLM: 3 experiments (PROVISIONAL)
+⚠️ Library Wrappers: 2 experiments (PROVISIONAL) ← NEW! Need 2 more for ROBUST
+⚠️ Analytical LLM: 1 experiment (INSUFFICIENT)
+⚠️ CLI Tools: 3 experiments, 1 domain (LIMITED)
+❌ API Integration: 0 experiments (NO DATA) ← P0 CRITICAL
+❌ Database Integration: 0 experiments (NO DATA)
+❌ Web Applications: 0 experiments (NO DATA)
+```
+
+### After HIGH PRIORITY Experiments
+```
+✅ Input Validation: 5 experiments (ROBUST)
+✅ Simple Algorithms: 4 experiments (ADEQUATE)
+✅ Creative LLM: 4 experiments (ROBUST) ← +1
+✅ Library Wrappers: 4 experiments (ROBUST) ← +2 (CRITICAL for spawn-solutions)
+✅ Analytical LLM: 4 experiments (ROBUST) ← +3
+✅ CLI Tools: 6 experiments, 3 domains (ROBUST) ← +3
+❌ API Integration: 0 experiments (NO DATA) ← Still P0 after library wrappers
+❌ Database Integration: 0 experiments (NO DATA)
+```
+
+### After MEDIUM PRIORITY Experiments
+```
+✅ Input Validation: 5 experiments (ROBUST)
+✅ Simple Algorithms: 4 experiments (ADEQUATE)
+✅ Creative LLM: 5 experiments (ROBUST)
+✅ Analytical LLM: 4 experiments (ROBUST)
+✅ CLI Tools: 6 experiments, 3 domains (ROBUST)
+✅ API Integration: 3 experiments (ADEQUATE) ← +3
+✅ Database Integration: 2 experiments (PROVISIONAL) ← +2
+```
+
+**Target**: Complete HIGH PRIORITY (12 experiments) = **Robust framework for spawn-solutions integration**
+
+**Progress**: 1/12 complete (1.610 ✅)
+
+---
+
+## 🎯 Execution Strategy
+
+### Quick Wins (4-6 hours each)
+1. Pick first unchecked HIGH PRIORITY experiment
+2. Use parallel 4-methodology execution (proven process)
+3. Include accuracy evaluation from day 1 (lesson from 1.609)
+4. Document findings immediately
+5. Update this checklist
+
+### Batch Execution (Optional)
+- Run multiple LLM experiments in one session (1.610-1.613)
+- Run all CLI experiments together (2.506-2.508)
+- Maximize learning from related experiments
+
+### Quality Gates
+- ✅ All 4 methodologies executed in parallel
+- ✅ Timing data collected
+- ✅ Code quality evaluation completed
+- ✅ Accuracy/output quality measured (if applicable)
+- ✅ Findings compared to existing patterns
+- ✅ Framework updated with new guidance
+
+---
+
+## 🔄 Maintenance
+
+**When to update this checklist:**
+1. After completing each experiment → Check it off
+2. When new gaps discovered → Add to appropriate priority
+3. When patterns validated → Increase confidence level
+4. When spawn-solutions needs guidance → Flag relevant experiments
+
+**Review cadence**: After every 3 experiments completed
+
+---
+
+**Last Updated**: 2025-10-12 (Post-1.610)
+**Next Experiment**: **1.617 - REST API Client** (P0 CRITICAL) OR **1.611 - Library Wrapper: Time Series** (strengthen pattern)
+**Progress**: 1/12 HIGH PRIORITY experiments complete
+**Maintainer**: spawn-experiments research team
+
+---
+
+## 🎯 Recommended Next Experiment
+
+Based on current gaps and spawn-solutions needs:
+
+**Option A (Recommended): 1.617 - REST API Client**
+- P0 CRITICAL gap (API Integration N=0)
+- Common spawn-solutions Tier 2/3 pattern
+- Can leverage library wrapper findings (Method 4 likely winner)
+
+**Option B (Strengthen pattern): 1.611 - Library Wrapper: Time Series**
+- Move Library Wrappers from PROVISIONAL → ROBUST
+- Time series common in spawn-solutions
+- Quick validation of Method 4 pattern
