@@ -21,49 +21,55 @@
 
 These experiments directly strengthen spawn-solutions integration by mapping methodology patterns to common library integration tasks.
 
-### Simulation & Optimization Library Integration (NEW - ELEVATOR PROJECT DRIVEN) ⭐ P0 CRITICAL
+### Simulation & Optimization Library Integration ⭐ P0 CRITICAL
 
-**Context**: spawn-solutions elevator project needs salabim (DES) + scipy.optimize integration. Zero methodology data for simulation libraries. This is a real-world application driving research.
+**Context**: Zero methodology data for discrete event simulation libraries. Generic building blocks needed for ANY simulation project (scheduling, resource allocation, queuing systems, etc.).
 
-- [ ] **1.700 - Discrete Event Simulation: Basic Queue** (Foundation)
+**Design Philosophy**: Create generic "hardware store" components applicable to multiple domains (elevators, manufacturing, call centers, healthcare, etc.)
+
+- [x] **1.700 - Discrete Event Simulation: Basic Queue** (Foundation) ✅ COMPLETE
   - **Task**: Build M/M/1 queue simulation using salabim
   - **Tests**: 4 methodologies × salabim library = 4 implementations
   - **Gap**: No DES library methodology data
-  - **Impact**: CRITICAL - validates salabim library selection, discovers methodology fit
-  - **Real-world driver**: Elevator project Week 1 baseline model
-  - **Expected pattern**: Unknown - will discover optimal methodology for DES
+  - **Generic Applications**: Customer service queues, manufacturing work-in-progress, call centers, network traffic
+  - **Research Value**: Discovers optimal methodology for DES library integration
+  - **Result**: Method 3 (Pure TDD) won - 9 minutes, 100% coverage
+  - **Expected pattern**: ✅ Confirmed - TDD works excellently for DES
 
 - [ ] **1.701 - Discrete Event Simulation: Animation** (Visualization)
   - **Task**: Add built-in animation to queue simulation
   - **Tests**: 4 methodologies × animation integration = 4 implementations
   - **Gap**: No visualization methodology for simulation
-  - **Impact**: CRITICAL - elevator project needs board demo animation (Week 4)
-  - **Real-world driver**: Condo board presentation requirements
+  - **Generic Applications**: Teaching DES concepts, stakeholder demos, debugging simulation logic, visual presentations
+  - **Example Use Cases**: Any queuing system visualization (retail, healthcare, manufacturing, customer service)
+  - **Research Value**: Tests methodology effectiveness for visual/graphical code
   - **Expected pattern**: Unknown - visual correctness vs development speed trade-off
 
 - [ ] **1.702 - Grid Search + Simulation Integration** (Optimization)
   - **Task**: Parameterized simulation + grid search optimization
   - **Tests**: 4 methodologies × (salabim + grid search + pandas) = 4 implementations
   - **Gap**: No simulation-optimization coupling methodology
-  - **Impact**: CRITICAL - elevator project Week 3 optimization phase
-  - **Real-world driver**: Finding optimal elevator scheduling parameters
+  - **Generic Applications**: Parameter tuning for any simulation model, optimization of resource allocation
+  - **Example Use Cases**: Finding optimal staffing levels, buffer sizes, scheduling parameters
+  - **Research Value**: Complex integration of multiple libraries
   - **Expected pattern**: Unknown - complex integration may favor M2 or M4
 
 - [ ] **1.703 - scipy.optimize + Simulation Integration** (Alternative Optimization)
   - **Task**: Nelder-Mead optimization with simulation objective function
   - **Tests**: 4 methodologies × scipy.optimize integration = 4 implementations
   - **Gap**: No derivative-free optimization methodology
-  - **Impact**: HIGH - backup approach if grid search too slow
-  - **Real-world driver**: Elevator project Week 3 backup plan
-  - **Expected pattern**: Unknown - scientific library integration
+  - **Generic Applications**: Black-box optimization when gradients unavailable
+  - **Example Use Cases**: Alternative to grid search when parameter space is large
+  - **Research Value**: Scientific library integration patterns
+  - **Expected pattern**: Unknown - may be faster or slower than grid search approach
 
 **After these 4 experiments**:
 - Robust methodology guidance for DES libraries (N=4)
-- Validated library selection (salabim performance, animation feasibility)
-- Optimal methodology for elevator project phases (baseline, animation, optimization)
-- Reusable findings for ALL simulation-based spawn-solutions projects
+- Generic patterns for simulation + optimization integration
+- Reusable findings for ALL simulation-based projects
+- "Hardware store" components applicable to multiple domains
 
-**Real-World Application**: Findings directly feed into $12.5k elevator optimization project (4-week timeline, board presentation)
+**Important**: All experiments designed as GENERIC building blocks, not tied to specific applications. Findings are broadly applicable across industries.
 
 ---
 
