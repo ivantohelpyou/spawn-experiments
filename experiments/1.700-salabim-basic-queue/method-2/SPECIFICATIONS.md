@@ -96,11 +96,12 @@ def run_mm1_simulation(
 class CustomerGenerator(sim.Component):
     """Generates customers with exponential inter-arrival times."""
 
-    def __init__(self, arrival_rate, server_queue, **kwargs):
+    def __init__(self, arrival_rate, server_queue, stats, **kwargs):
         """
         Args:
             arrival_rate: λ (customers per minute)
             server_queue: sim.Queue for waiting customers
+            stats: SimulationStats object for recording
         """
 
     def process(self):
@@ -108,9 +109,8 @@ class CustomerGenerator(sim.Component):
         Main process:
         1. Wait exponential(1/λ) time
         2. Create Customer component
-        3. Add to server_queue
-        4. Increment arrival counter
-        5. Repeat
+        3. Increment arrival counter
+        4. Repeat
         """
 ```
 
@@ -120,20 +120,22 @@ class CustomerGenerator(sim.Component):
 class Customer(sim.Component):
     """Individual customer entity."""
 
-    def __init__(self, arrival_time, customer_id, **kwargs):
+    def __init__(self, customer_id, server_queue, stats, **kwargs):
         """
         Args:
-            arrival_time: Time customer enters system
             customer_id: Unique identifier
+            server_queue: Queue to enter
+            stats: SimulationStats for recording
         """
 
     def process(self):
         """
         Customer process:
-        1. Enter server queue
-        2. Wait for service
-        3. Record waiting time
-        4. Exit system
+        1. Record arrival time
+        2. Enter server queue
+        3. Wait to be served
+        4. Record waiting time
+        5. Exit system
         """
 ```
 
@@ -143,20 +145,21 @@ class Customer(sim.Component):
 class Server(sim.Component):
     """Server process with exponential service times."""
 
-    def __init__(self, service_rate, server_queue, **kwargs):
+    def __init__(self, service_rate, server_queue, stats, **kwargs):
         """
         Args:
             service_rate: μ (customers per minute)
             server_queue: sim.Queue to serve from
+            stats: SimulationStats for recording
         """
 
     def process(self):
         """
         Server process:
         1. Wait for customer in queue
-        2. Serve for exponential(1/μ) time
-        3. Record service completion
-        4. Update utilization statistics
+        2. Record service start time
+        3. Serve for exponential(1/μ) time
+        4. Record service completion
         5. Repeat
         """
 ```
@@ -186,40 +189,26 @@ class SimulationStats:
         self.customers_arrived = 0
         self.customers_served = 0
         self.waiting_times = []  # List of individual waiting times
+        self.service_times = []  # List of actual service times
         self.server_busy_time = 0.0
-        self.last_busy_start = None
 
     def record_arrival(self):
         self.customers_arrived += 1
 
-    def record_service_start(self, current_time):
-        if self.last_busy_start is None:
-            self.last_busy_start = current_time
-
-    def record_service_end(self, current_time, waiting_time):
+    def record_service_complete(self, waiting_time, service_time):
         self.customers_served += 1
         self.waiting_times.append(waiting_time)
-        if self.last_busy_start is not None:
-            # Service time already elapsed, just mark server free
-            self.last_busy_start = None
+        self.service_times.append(service_time)
+        self.server_busy_time += service_time
 
-    def record_busy_period(self, start_time, end_time):
-        self.server_busy_time += (end_time - start_time)
+    def get_avg_waiting_time(self):
+        return sum(self.waiting_times) / len(self.waiting_times) if self.waiting_times else 0.0
 
-    def compute_final_stats(self, sim_time, queue):
-        """Compute derived statistics at simulation end."""
-        return {
-            'customers_arrived': self.customers_arrived,
-            'customers_served': self.customers_served,
-            'avg_waiting_time': (
-                sum(self.waiting_times) / len(self.waiting_times)
-                if self.waiting_times else 0.0
-            ),
-            'avg_queue_length': queue.length.mean(),
-            'max_queue_length': int(queue.length.maximum()),
-            'server_utilization': self.server_busy_time / sim_time,
-            'simulation_time': sim_time
-        }
+    def get_avg_service_time(self):
+        return sum(self.service_times) / len(self.service_times) if self.service_times else 0.0
+
+    def get_server_utilization(self, sim_time):
+        return self.server_busy_time / sim_time if sim_time > 0 else 0.0
 ```
 
 ### 4.3 Queue Length Monitoring

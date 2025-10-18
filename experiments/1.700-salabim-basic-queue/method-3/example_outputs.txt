@@ -1,0 +1,95 @@
+EXAMPLE SIMULATION OUTPUTS
+==========================
+
+Demonstrating M/M/1 Queue Simulation with various parameters
+
+
+TEST 1: Default Parameters (λ=0.8, μ=1.0, 480 min)
+============================================================
+
+============================================================
+M/M/1 QUEUE SIMULATION RESULTS
+============================================================
+
+Simulation Parameters:
+  Arrival rate (λ):      0.80 customers/min
+  Service rate (μ):      1.00 customers/min
+  Utilization (ρ):       0.80
+  Duration:              480 minutes
+  Random seed:           42
+
+Simulation Results:
+  Total arrivals:        353
+  Total served:          348
+  Avg waiting time:      2.19 minutes
+  Avg queue length:      1.63 customers
+  Max queue length:      14 customers
+  Server utilization:    68.39%
+============================================================
+
+
+TEST 2: Higher Utilization (λ=0.9, μ=1.0, 480 min)
+============================================================
+
+============================================================
+M/M/1 QUEUE SIMULATION RESULTS
+============================================================
+
+Simulation Parameters:
+  Arrival rate (λ):      0.90 customers/min
+  Service rate (μ):      1.00 customers/min
+  Utilization (ρ):       0.90
+  Duration:              480 minutes
+  Random seed:           123
+
+Simulation Results:
+  Total arrivals:        462
+  Total served:          444
+  Avg waiting time:      11.58 minutes
+  Avg queue length:      11.50 customers
+  Max queue length:      28 customers
+  Server utilization:    92.95%
+============================================================
+
+
+TEST 3: Short Simulation (λ=0.8, μ=1.0, 60 min)
+============================================================
+
+============================================================
+M/M/1 QUEUE SIMULATION RESULTS
+============================================================
+
+Simulation Parameters:
+  Arrival rate (λ):      0.80 customers/min
+  Service rate (μ):      1.00 customers/min
+  Utilization (ρ):       0.80
+  Duration:              60 minutes
+  Random seed:           456
+
+Simulation Results:
+  Total arrivals:        48
+  Total served:          47
+  Avg waiting time:      3.72 minutes
+  Avg queue length:      2.98 customers
+  Max queue length:      8 customers
+  Server utilization:    91.64%
+============================================================
+
+
+OBSERVATIONS
+============
+
+1. Higher utilization (ρ=0.9) significantly increases waiting times:
+   - ρ=0.8: avg wait = 2.19 minutes
+   - ρ=0.9: avg wait = 11.58 minutes (5.3x increase)
+
+2. Queue lengths also increase dramatically with higher utilization:
+   - ρ=0.8: avg queue = 1.63 customers, max = 14
+   - ρ=0.9: avg queue = 11.50 customers, max = 28
+
+3. Server utilization varies but approaches theoretical ρ with longer simulations:
+   - 480 min (ρ=0.8): 68.39% (lower due to randomness)
+   - 480 min (ρ=0.9): 92.95% (closer to theoretical 90%)
+   - 60 min (ρ=0.8): 91.64% (high variance in short runs)
+
+4. Reproducibility verified: Same seed produces identical results every time

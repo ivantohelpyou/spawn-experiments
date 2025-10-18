@@ -1,0 +1,35 @@
+================================================================================
+                         M/M/1 QUEUE SIMULATION RESULTS                         
+================================================================================
+
+SIMULATION PARAMETERS
+  Arrival Rate (λ):           0.800 customers/min
+  Service Rate (μ):           1.000 customers/min
+  Traffic Intensity (ρ):      0.800
+  Simulation Duration:        480.00 minutes
+  Random Seed:                42
+  System Status:              STABLE (ρ < 1.0)
+
+PERFORMANCE METRICS
+  Total Customers Arrived:    376
+  Total Customers Served:     376
+  Customers in System:        0
+
+QUEUE STATISTICS
+  Average Waiting Time:       3.73 minutes
+  Average Queue Length:       2.92 customers
+  Maximum Queue Length:       12 customers
+
+SERVER STATISTICS
+  Server Utilization:         80.3%
+  Idle Time:                  19.7%
+  Average Service Time:       1.03 minutes (theoretical: 1.00)
+
+THEORETICAL COMPARISON (M/M/1 Formulas)
+  Expected Queue Length (L):  4.00 customers
+  Expected Wait Time (W):     5.00 minutes
+  Expected Utilization (ρ):   80.0%
+
+================================================================================
+Simulation completed successfully.
+================================================================================

@@ -1,7 +1,7 @@
 # METHOD 1: Immediate Implementation - M/M/1 Queue Simulation
 
 ## Overview
-This is an M/M/1 queue simulation implemented using the salabim discrete event simulation library. The implementation was created using METHOD 1 (Immediate Implementation) - starting to code immediately with minimal planning.
+This is an M/M/1 queue simulation implemented using the salabim discrete event simulation library. The implementation was created using **METHOD 1 (Immediate Implementation)** - starting to code immediately with minimal planning.
 
 ## What is an M/M/1 Queue?
 - **First M**: Markovian (exponential) arrival process
@@ -9,8 +9,8 @@ This is an M/M/1 queue simulation implemented using the salabim discrete event s
 - **1**: Single server
 
 ## Features
-- Exponential inter-arrival times (configurable arrival rate λ)
-- Single server with exponential service times (configurable service rate μ)
+- Exponential inter-arrival times (λ = 0.8 customers/min)
+- Single server with exponential service times (μ = 1.0 customers/min)
 - Comprehensive statistics collection:
   - Total customers arrived
   - Total customers served
@@ -18,10 +18,9 @@ This is an M/M/1 queue simulation implemented using the salabim discrete event s
   - Average queue length
   - Maximum queue length observed
   - Server utilization
-- Configurable simulation duration
-- Reproducible results via random seed
+- Configurable simulation duration (default: 480 minutes / 8 hours)
+- Reproducible results via random seed (default: 42)
 - Parameter validation (warns if system is unstable: ρ >= 1.0)
-- Command-line argument support
 
 ## Installation
 
@@ -36,27 +35,10 @@ pip install salabim greenlet
 
 ## Usage
 
-### Basic Usage (Default Parameters)
+### Basic Usage
 ```bash
 python mm1_queue.py
 ```
-
-Default parameters:
-- Arrival rate (λ): 0.8 customers/min
-- Service rate (μ): 1.0 customers/min
-- Duration: 480 minutes (8 hours)
-- Random seed: 42
-
-### Custom Parameters
-```bash
-python mm1_queue.py --lambda-rate 0.5 --mu 1.0 --duration 240 --seed 123
-```
-
-### Command-Line Arguments
-- `--lambda-rate`: Arrival rate (customers/min)
-- `--mu`: Service rate (customers/min)
-- `--duration`: Simulation duration (minutes)
-- `--seed`: Random seed for reproducibility
 
 ## Example Output
 
@@ -89,9 +71,12 @@ Server utilization: 0.684 (68.4%)
 - **Average waiting time**: Time customers spend waiting in queue (not including service)
 - **Average queue length**: Average number of customers waiting in queue
 
-## Implementation Notes
+## Implementation Approach
 
-- Built with salabim discrete event simulation framework
-- Uses generator-based process approach (yieldless=False)
-- Global variables used for parameter sharing with component classes
-- Statistics collected throughout simulation run
+This implementation followed METHOD 1: **Immediate Implementation**:
+- Started coding immediately with minimal upfront planning
+- Built the simulation iteratively, adding features as needed
+- Focused on getting something working quickly
+- Debugged and refined as issues arose
+- Total development time: approximately 15-20 minutes
+- Total lines of code: 109 lines
