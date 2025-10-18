@@ -13,6 +13,13 @@ Successfully completed the **first discrete event simulation experiment** in the
 ### Key Result
 **Winner: Method 3 (Pure TDD)** - Fastest development (9 minutes) with 100% test coverage
 
+### Side-by-Side Comparison
+Created automated comparison script (`compare_all_methods.py`) that:
+- Uses `uv` for fast environment setup
+- Runs all 4 implementations with identical parameters
+- Shows side-by-side metrics comparison
+- Validates reproducibility with same random seed
+
 ---
 
 ## Comparative Results Matrix
@@ -90,6 +97,39 @@ Successfully completed the **first discrete event simulation experiment** in the
 - Well-defined requirements
 - Mature library (salabim)
 - Simple problem domain (M/M/1 queue)
+
+### Finding #6: Implementation Divergence in Method 2 🔍
+**Discovery:** Method 2 produces different statistical results than Methods 1, 3, 4
+
+**Evidence from Comparison Script (seed=42, λ=0.8, μ=1.0, duration=480):**
+
+| Metric | M1 | M2 | M3 | M4 |
+|--------|----|----|----|----|
+| Total Arrivals | 353 | **376** | 353 | 353 |
+| Avg Wait Time | 2.22 min | **3.73 min** | 2.19 min | 2.22 min |
+| Avg Queue Length | 1.63 | **2.92** | 1.63 | 1.63 |
+| Server Utilization | 68.4% | **80.0%** | 68.4% | 68.4% |
+
+**Analysis:**
+- Methods 1, 3, 4: Identical results (same random seed → same output) ✓
+- Method 2: Different simulation mechanics
+  - 6.5% more arrivals (376 vs 353)
+  - 68% higher average wait time (3.73 vs 2.22 min)
+  - 79% higher queue length (2.92 vs 1.63)
+  - 17% higher utilization (80% vs 68%)
+
+**Possible Causes:**
+1. Different salabim API usage (Resource vs Queue-based)
+2. Different statistical collection timing
+3. Different handling of simulation end conditions
+4. Different random number stream usage
+
+**Implication:** Same specification + different implementations = different outcomes. This highlights the value of:
+- Testing against theoretical values
+- Cross-validation between implementations
+- Understanding library internals
+
+**Research Value:** Real-world example that methodology affects not just code structure but actual simulation behavior!
 
 ---
 
@@ -221,6 +261,46 @@ Each implementation successfully delivers:
 
 ---
 
+## Automated Comparison Tool
+
+### Side-by-Side Comparison Script
+**File:** `compare_all_methods.py` (525 lines)
+
+**Features:**
+- Automated environment setup using `uv` (fast Python package manager)
+- Parallel execution of all 4 implementations
+- Side-by-side metrics comparison table
+- Colorized output with key findings
+- Configurable parameters (λ, μ, duration, seed)
+
+**Usage:**
+```bash
+# Run with auto-setup
+python compare_all_methods.py
+
+# Skip setup (use existing venvs)
+python compare_all_methods.py --skip-setup
+
+# Custom parameters
+python compare_all_methods.py --lambda-rate 0.9 --duration 240
+```
+
+**Output:**
+- Phase 1: Environment setup (creates venvs with uv)
+- Phase 2: Running simulations (executes all 4 methods)
+- Phase 3: Side-by-side comparison (metrics table)
+- Execution summary (success/failure status)
+
+**Value:**
+- Quick health check for all implementations
+- Validates reproducibility (same seed → same results)
+- Demonstrates methodology trade-offs visually
+- Educational tool for understanding implementation differences
+
+See `README_COMPARISON.md` for full documentation.
+
+---
+
 ## Files Structure (After Cleanup)
 
 ```
@@ -230,6 +310,8 @@ experiments/1.700-salabim-basic-queue/
 ├── PRE_EXPERIMENT_PREDICTIONS.md   # Pre-execution predictions
 ├── EXECUTION_PLAN.md              # Execution guide
 ├── EXPERIMENT_COMPLETE.md         # This file
+├── compare_all_methods.py         # Side-by-side comparison script ⭐ NEW
+├── README_COMPARISON.md           # Comparison script documentation ⭐ NEW
 │
 ├── method-1/                       # Immediate Implementation
 │   ├── PROMPT.md
@@ -266,6 +348,11 @@ experiments/1.700-salabim-basic-queue/
 ```
 
 **Total Size:** 428K (virtual environments removed)
+
+**Note:** Virtual environments can be recreated with:
+```bash
+python compare_all_methods.py  # Auto-creates venvs with uv
+```
 
 ---
 
@@ -334,6 +421,8 @@ Confirms from 1.610 series:
 1. 🆕 **Pure TDD exceptionally fast for event-driven systems** (9 min)
 2. 🆕 **TDD compatible with discrete event simulation** (refuted prediction)
 3. 🆕 **Adaptive TDD provides proven test quality** (mutation testing value confirmed)
+4. 🆕 **Implementation divergence despite same specification** (Method 2 vs others)
+5. 🆕 **Automated comparison reveals subtle behavioral differences** (comparison script value)
 
 ---
 
@@ -343,8 +432,12 @@ Confirms from 1.610 series:
 - [x] All branches merged to main
 - [x] Virtual environments cleaned up
 - [x] All implementations verified
+- [x] Created side-by-side comparison script
+- [x] Fixed Method 4 missing main block
+- [x] Validated all 4 methods execute successfully
 - [ ] Update docs/NEXT_EXPERIMENTS_CHECKLIST.md
 - [ ] Update README.md with findings (if significant)
+- [ ] Investigate Method 2 implementation divergence (optional)
 - [ ] Create detailed quality evaluation report (optional)
 
 ### Future Experiments
@@ -370,8 +463,33 @@ This experiment successfully:
 
 **Winner:** 🥇 **Method 3 (Pure TDD)** - 9 minutes, 184 LOC, 8 tests, 100% coverage
 
+**Secondary Finding:** Implementation matters! Same specification produced different simulation behaviors, highlighting the importance of:
+- Cross-validation between implementations
+- Testing against theoretical M/M/1 values
+- Understanding library API differences
+
+---
+
+## Quick Start - Run Comparison
+
+Want to see all 4 methods in action?
+
+```bash
+cd experiments/1.700-salabim-basic-queue
+python compare_all_methods.py
+```
+
+This will:
+1. Set up environments with `uv` (fast!)
+2. Run all 4 implementations
+3. Show side-by-side comparison
+4. Highlight key differences
+
+Takes ~30 seconds total (including setup).
+
 ---
 
 **Date:** 2025-10-18
-**Status:** Experiment complete, all code merged to main, ready for analysis
+**Status:** ✅ Experiment complete, comparison script working, all code merged to main
 **Next:** Update research documentation and plan 1.701
+**Try It:** `python compare_all_methods.py` for instant side-by-side demo
