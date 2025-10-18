@@ -12,7 +12,7 @@ class Customer(sim.Component):
     def process(self):
         """Customer lifecycle: arrive, wait, get served, leave"""
         # Get simulation reference from environment
-        simulation = self.env().simulation
+        simulation = self.env.simulation
 
         # Record arrival
         simulation.total_arrivals += 1
@@ -52,7 +52,7 @@ class CustomerGenerator(sim.Component):
             Customer()
 
             # Wait for next arrival (exponential)
-            simulation = self.env().simulation
+            simulation = self.env.simulation
             inter_arrival_time = simulation.inter_arrival_dist.sample()
             self.hold(inter_arrival_time)
 
@@ -137,9 +137,6 @@ class MM1QueueSimulation:
         self.env.service_time_dist = self.service_time_dist
         self.env.queue = self.queue
         self.env.server = self.server
-        self.env.total_arrivals = 0
-        self.env.total_served = 0
-        self.env.max_queue_length = 0
 
         # Start customer generator
         CustomerGenerator()
@@ -147,12 +144,7 @@ class MM1QueueSimulation:
         # Run simulation
         self.env.run(till=self.duration)
 
-        # Collect statistics
-        self.total_arrivals = self.env.total_arrivals
-        self.total_served = self.env.total_served
-        self.max_queue_length = self.env.max_queue_length
-
-        # Calculate averages
+        # Calculate averages (statistics are already in self.*)
         if self.total_served > 0:
             # Average waiting time from queue statistics
             self.avg_waiting_time = self.queue.length_of_stay.mean()
