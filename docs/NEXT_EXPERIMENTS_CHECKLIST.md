@@ -21,6 +21,56 @@
 
 These experiments directly strengthen spawn-solutions integration by mapping methodology patterns to common library integration tasks.
 
+### Simulation & Optimization Library Integration (NEW - ELEVATOR PROJECT DRIVEN) ⭐ P0 CRITICAL
+
+**Context**: spawn-solutions elevator project needs salabim (DES) + scipy.optimize integration. Zero methodology data for simulation libraries. This is a real-world application driving research.
+
+- [ ] **1.700 - Discrete Event Simulation: Basic Queue** (Foundation)
+  - **Task**: Build M/M/1 queue simulation using salabim
+  - **Tests**: 4 methodologies × salabim library = 4 implementations
+  - **Gap**: No DES library methodology data
+  - **Impact**: CRITICAL - validates salabim library selection, discovers methodology fit
+  - **Real-world driver**: Elevator project Week 1 baseline model
+  - **Expected pattern**: Unknown - will discover optimal methodology for DES
+
+- [ ] **1.701 - Discrete Event Simulation: Animation** (Visualization)
+  - **Task**: Add built-in animation to queue simulation
+  - **Tests**: 4 methodologies × animation integration = 4 implementations
+  - **Gap**: No visualization methodology for simulation
+  - **Impact**: CRITICAL - elevator project needs board demo animation (Week 4)
+  - **Real-world driver**: Condo board presentation requirements
+  - **Expected pattern**: Unknown - visual correctness vs development speed trade-off
+
+- [ ] **1.702 - Grid Search + Simulation Integration** (Optimization)
+  - **Task**: Parameterized simulation + grid search optimization
+  - **Tests**: 4 methodologies × (salabim + grid search + pandas) = 4 implementations
+  - **Gap**: No simulation-optimization coupling methodology
+  - **Impact**: CRITICAL - elevator project Week 3 optimization phase
+  - **Real-world driver**: Finding optimal elevator scheduling parameters
+  - **Expected pattern**: Unknown - complex integration may favor M2 or M4
+
+- [ ] **1.703 - scipy.optimize + Simulation Integration** (Alternative Optimization)
+  - **Task**: Nelder-Mead optimization with simulation objective function
+  - **Tests**: 4 methodologies × scipy.optimize integration = 4 implementations
+  - **Gap**: No derivative-free optimization methodology
+  - **Impact**: HIGH - backup approach if grid search too slow
+  - **Real-world driver**: Elevator project Week 3 backup plan
+  - **Expected pattern**: Unknown - scientific library integration
+
+**After these 4 experiments**:
+- Robust methodology guidance for DES libraries (N=4)
+- Validated library selection (salabim performance, animation feasibility)
+- Optimal methodology for elevator project phases (baseline, animation, optimization)
+- Reusable findings for ALL simulation-based spawn-solutions projects
+
+**Real-World Application**: Findings directly feed into $12.5k elevator optimization project (4-week timeline, board presentation)
+
+---
+
+## 🔴 HIGH PRIORITY - Critical Framework Gaps (Continued)
+
+These experiments directly strengthen spawn-solutions integration by mapping methodology patterns to common library integration tasks.
+
 ### Library Wrapper Methodology (PARTIALLY ADDRESSED)
 
 **Context**: spawn-solutions has 16 library discoveries. We now have 2 library wrapper experiments (PROVISIONAL). Need 1-3 more for ROBUST confidence.
@@ -218,9 +268,10 @@ These are valuable but not blockers for spawn-solutions integration.
 ✅ Input Validation: 5 experiments (ROBUST)
 ✅ Simple Algorithms: 4 experiments (ADEQUATE)
 ✅ Creative LLM: 3 experiments (PROVISIONAL)
-⚠️ Library Wrappers: 2 experiments (PROVISIONAL) ← NEW! Need 2 more for ROBUST
+⚠️ Library Wrappers: 2 experiments (PROVISIONAL) ← Need 2 more for ROBUST
 ⚠️ Analytical LLM: 1 experiment (INSUFFICIENT)
 ⚠️ CLI Tools: 3 experiments, 1 domain (LIMITED)
+❌ Simulation & Optimization: 0 experiments (NO DATA) ← P0 CRITICAL (elevator project)
 ❌ API Integration: 0 experiments (NO DATA) ← P0 CRITICAL
 ❌ Database Integration: 0 experiments (NO DATA)
 ❌ Web Applications: 0 experiments (NO DATA)
@@ -249,9 +300,10 @@ These are valuable but not blockers for spawn-solutions integration.
 ✅ Database Integration: 2 experiments (PROVISIONAL) ← +2
 ```
 
-**Target**: Complete HIGH PRIORITY (12 experiments) = **Robust framework for spawn-solutions integration**
+**Target**: Complete HIGH PRIORITY (16 experiments) = **Robust framework for spawn-solutions integration**
 
-**Progress**: 1/12 complete (1.610 ✅)
+**Progress**: 1/16 complete (1.610 ✅)
+**Next 4**: 1.700-1.703 (Simulation & Optimization) - elevator project driven
 
 ---
 
@@ -291,9 +343,9 @@ These are valuable but not blockers for spawn-solutions integration.
 
 ---
 
-**Last Updated**: 2025-10-12 (Post-1.610)
-**Next Experiment**: **1.617 - REST API Client** (P0 CRITICAL) OR **1.611 - Library Wrapper: Time Series** (strengthen pattern)
-**Progress**: 1/12 HIGH PRIORITY experiments complete
+**Last Updated**: 2025-10-18 (Added 1.700-1.703 Simulation & Optimization)
+**Next Experiment**: **1.700 - Discrete Event Simulation: Basic Queue** (P0 CRITICAL - elevator project driver)
+**Progress**: 1/16 HIGH PRIORITY experiments complete
 **Maintainer**: spawn-experiments research team
 
 ---
@@ -302,12 +354,17 @@ These are valuable but not blockers for spawn-solutions integration.
 
 Based on current gaps and spawn-solutions needs:
 
-**Option A (Recommended): 1.617 - REST API Client**
-- P0 CRITICAL gap (API Integration N=0)
-- Common spawn-solutions Tier 2/3 pattern
-- Can leverage library wrapper findings (Method 4 likely winner)
+**🚀 RECOMMENDED: 1.700 - Discrete Event Simulation: Basic Queue**
+- P0 CRITICAL gap (Simulation & Optimization N=0)
+- **Real-world driver**: $12.5k elevator optimization project starting soon
+- Validates salabim library selection (1.120 research)
+- Discovers optimal methodology for DES implementation
+- Feeds directly into spawn-solutions application (not abstract research)
 
-**Option B (Strengthen pattern): 1.611 - Library Wrapper: Time Series**
-- Move Library Wrappers from PROVISIONAL → ROBUST
-- Time series common in spawn-solutions
-- Quick validation of Method 4 pattern
+**Value**: Research + Application in one workflow
+- spawn-experiments: Discover methodology for salabim
+- spawn-solutions: Apply findings to elevator project Week 1
+
+**Alternative Options**:
+- **1.617 - REST API Client** (P0 CRITICAL, no real-world driver yet)
+- **1.611 - Library Wrapper: Time Series** (strengthen pattern, PROVISIONAL → ROBUST)
