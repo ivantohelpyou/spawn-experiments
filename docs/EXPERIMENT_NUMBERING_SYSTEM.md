@@ -16,6 +16,8 @@
 - **1.3XX - Data Structures**: Algorithms for organizing and accessing data
 - **1.4XX - Security & Cryptography**: Password generation, hashing, validation
 - **1.5XX - Input Validation**: Pattern matching, format checking
+- **1.6XX - LLM Integration**: Creative AI, library wrappers, prompt engineering
+- **1.7XX - Simulation & Optimization**: Discrete event simulation, optimization libraries, methodology validation
 - **1.9XX - Miscellaneous Functions**: Uncategorized algorithms
 
 ### Tier 2: CLI Tools (2.X)
@@ -98,6 +100,21 @@ Each version should document:
 - **1.503** - File Path Validator
 - **1.504** - Date Format Validator
 - **1.505** - Phone Number Validator
+
+### Tier 1 Extensions (1.6XX - LLM Integration)
+- **1.608** - Story-to-Haiku Converter (COMPLETE)
+- **1.608.A** - Story-to-Iambic-Pentameter (COMPLETE)
+- **1.608.B** - Story-to-Limerick Converter (COMPLETE)
+- **1.609** - Analytical LLM Task (COMPLETE)
+- **1.610** - Library Wrapper: Text Processing (COMPLETE)
+- **1.611** - Library Wrapper: Time Series (PLANNED)
+- **1.612** - Library Wrapper: ML/Gradient Boosting (PLANNED)
+
+### Tier 1 Extensions (1.7XX - Simulation & Optimization)
+- **1.700** - salabim Basic Usage (PLANNED - elevator project validation)
+- **1.701** - salabim Animation (PLANNED - elevator project validation)
+- **1.702** - Grid Search Integration (PLANNED - elevator project validation)
+- **1.703** - scipy.optimize Integration (PLANNED - elevator project validation)
 
 ### Tier 2 CLI Tools (Strategic Component Reuse)
 - **2.501** - Password Manager CLI (reuses 1.401)
