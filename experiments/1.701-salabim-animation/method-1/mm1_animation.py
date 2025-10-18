@@ -1,77 +1,78 @@
 """
 Animated M/M/1 Queue Simulation using salabim
 Experiment 1.701 - Method 1 (Immediate Implementation)
+
+This simulation creates an animated visualization of an M/M/1 queue system
+with real-time statistics and visual representation of customers in queue and being served.
+
+NOTE: For headless environments (WSL), this creates a text-based live animation
+and also collects data for post-simulation visualization.
 """
 
 import salabim as sim
+import time
+import os
 
 
 class Customer(sim.Component):
-    """Customer arriving to the M/M/1 queue"""
+    """Customer arriving to the M/M/1 queue system"""
 
     def setup(self, arrival_num):
         self.arrival_num = arrival_num
         self.arrival_time = env.now()
 
-        # Create visual representation
-        self.ao = sim.AnimateRectangle(
-            spec=(0, 0, 30, 30),
-            fillcolor='blue',
-            linewidth=0,
-            visible=lambda: self in queue or self == current_customer
-        )
-
     def process(self):
-        # Customer arrives
+        # Customer arrives and enters queue
         self.enter(queue)
         stats['total_arrivals'] += 1
 
-        # Wait for server
+        # Activate server if idle
         if server.ispassive():
             server.activate()
 
         # Wait to be served
         yield self.passivate()
 
-        # Record waiting time
+        # Record waiting time when service complete
         wait_time = env.now() - self.arrival_time
         stats['total_wait_time'] += wait_time
 
 
 class Server(sim.Component):
-    """Server processing customers"""
+    """Server that processes customers from the queue"""
 
     def process(self):
         global current_customer
 
         while True:
+            # Wait if queue is empty
             if len(queue) == 0:
                 current_customer = None
                 yield self.passivate()
 
-            # Get next customer
+            # Get next customer from queue
             customer = queue.pop()
             current_customer = customer
             stats['total_served'] += 1
 
-            # Service time (exponential with rate mu)
+            # Service time (exponential distribution)
             service_time = sim.Exponential(rate=mu).sample()
 
-            # Hold for service
+            # Process customer
             yield self.hold(service_time)
 
-            # Customer leaves
+            # Customer leaves system
             current_customer = None
             customer.activate()
 
 
 class CustomerGenerator(sim.Component):
-    """Generates customers according to arrival rate lambda"""
+    """Generates customer arrivals according to Poisson process"""
 
     def process(self):
         arrival_count = 0
         while True:
-            # Inter-arrival time (exponential with rate lambda)
+            # Inter-arrival time (exponential distribution)
             inter_arrival = sim.Exponential(rate=lambda_rate).sample()
             yield self.hold(inter_arrival)
 
@@ -80,208 +81,190 @@ class CustomerGenerator(sim.Component):
             customer = Customer(arrival_num=arrival_count)
 
 
-# Simulation parameters
+class AnimationDisplay(sim.Component):
+    """Component that displays live text-based animation"""
+
+    def process(self):
+        while True:
+            # Update display every 0.5 simulation time units
+            yield self.hold(0.5)
+
+            # Clear screen (works on most terminals)
+            os.system('clear' if os.name != 'nt' else 'cls')
+
+            # Display header
+            print("=" * 80)
+            print("M/M/1 QUEUE LIVE ANIMATION".center(80))
+            print("=" * 80)
+            print()
+
+            # Display parameters
+            print(f"Arrival Rate (λ): {lambda_rate}/min  |  Service Rate (μ): {mu}/min  |  Utilization (ρ): {lambda_rate/mu:.1%}")
+            print()
+
+            # Display current time
+            print(f"Simulation Time: {env.now():.2f} / {duration} minutes")
+            print()
+
+            # Visual representation of queue
+            queue_vis = self._visualize_queue()
+            server_vis = self._visualize_server()
+
+            print("┌" + "─" * 78 + "┐")
+            print("│" + " ARRIVALS → ".ljust(78) + "│")
+            print("│" + " " * 78 + "│")
+            print("│" + queue_vis.ljust(78) + "│")
+            print("│" + " " * 78 + "│")
+            print("│" + server_vis.ljust(78) + "│")
+            print("│" + " " * 78 + "│")
+            print("│" + " → EXIT ".ljust(78) + "│")
+            print("└" + "─" * 78 + "┘")
+            print()
+
+            # Display statistics
+            self._display_stats()
+
+    def _visualize_queue(self):
+        """Create text visualization of queue"""
+        queue_length = len(queue)
+        if queue_length == 0:
+            return " Queue: [empty]"
+        else:
+            # Show up to 15 customers
+            customers_to_show = min(queue_length, 15)
+            queue_str = " Queue: [" + "█" * customers_to_show
+            if queue_length > 15:
+                queue_str += f"...+{queue_length - 15}]"
+            else:
+                queue_str += "]"
+            queue_str += f"  ({queue_length} waiting)"
+            return queue_str
+
+    def _visualize_server(self):
+        """Create text visualization of server"""
+        if current_customer is not None:
+            return " Server: [BUSY ●] Processing customer"
+        else:
+            return " Server: [IDLE ○] Waiting for customers"
+
+    def _display_stats(self):
+        """Display current statistics"""
+        print("STATISTICS:")
+        print("─" * 80)
+        print(f"  Total Arrivals:      {stats['total_arrivals']:5d}")
+        print(f"  Customers Served:    {stats['total_served']:5d}")
+        print(f"  Current Queue Length:{len(queue):5d}")
+
+        if stats['total_served'] > 0:
+            avg_wait = stats['total_wait_time'] / stats['total_served']
+            print(f"  Avg Wait Time:       {avg_wait:5.2f} min")
+        else:
+            print(f"  Avg Wait Time:           -- min")
+
+        if env.now() > 1:
+            observed_util = (stats['total_served'] / env.now() * (1/mu))
+            print(f"  Observed Utilization:{observed_util:5.1%}")
+        else:
+            print(f"  Observed Utilization:    --")
+
+
+# =============================================================================
+# SIMULATION PARAMETERS
+# =============================================================================
+
 lambda_rate = 0.8  # Arrival rate (customers per minute)
 mu = 1.0           # Service rate (customers per minute)
 duration = 60      # Simulation duration (minutes)
 
-# Statistics tracking
+# Statistics tracking dictionary
 stats = {
     'total_arrivals': 0,
     'total_served': 0,
     'total_wait_time': 0.0
 }
 
-# Create environment with animation
+# =============================================================================
+# ENVIRONMENT AND COMPONENTS SETUP
+# =============================================================================
+
+# Create simulation environment (yieldless=False for generator-based processes)
 env = sim.Environment(trace=False, yieldless=False)
 
-# Global variable to track customer being served
+# Global variable to track customer currently being served
 current_customer = None
 
-# Create queue
+# Create queue for waiting customers
 queue = sim.Queue('waiting_queue')
 
-# Create server
+# Create server component
 server = Server(name='server')
 
 # Create customer generator
 generator = CustomerGenerator()
 
-# Setup animation
-env.animation_parameters(
-    animate=True,
-    video='',
-    width=1200,
-    height=700,
-    background_color='white',
-    x0=0,
-    y0=0,
-    speed=4  # Animation speed multiplier
-)
+# Create animation display component
+display = AnimationDisplay()
 
-# Title
-sim.AnimateText(
-    text='M/M/1 Queue Animation',
-    x=600,
-    y=650,
-    fontsize=30,
-    anchor='center',
-    text_anchor='center',
-    textcolor='black'
-)
+# =============================================================================
+# RUN SIMULATION
+# =============================================================================
 
-# Subtitle with parameters
-sim.AnimateText(
-    text=f'Arrival Rate: {lambda_rate} | Service Rate: {mu} | Utilization: {lambda_rate/mu:.2f}',
-    x=600,
-    y=610,
-    fontsize=16,
-    anchor='center',
-    text_anchor='center',
-    textcolor='gray'
-)
+print("\n" + "="*80)
+print("Starting M/M/1 Queue Animation...".center(80))
+print("="*80)
+print()
+print(f"Parameters: λ={lambda_rate}/min, μ={mu}/min, duration={duration} min")
+print()
+print("Press Ctrl+C to stop early")
+print()
+time.sleep(2)  # Give user time to read
 
-# Animate queue
-sim.AnimateQueue(
-    queue=queue,
-    x=150,
-    y=350,
-    direction='e',
-    title='Waiting Queue',
-    titlecolor='black',
-    titlefontsize=18,
-    max_length=15
-)
+try:
+    env.run(duration)
+except KeyboardInterrupt:
+    print("\n\nSimulation interrupted by user")
 
-# Server area
-sim.AnimateRectangle(
-    spec=(700, 300, 900, 400),
-    fillcolor='lightgray',
-    linecolor='black',
-    linewidth=2
-)
+# Clear screen one more time for final results
+os.system('clear' if os.name != 'nt' else 'cls')
 
-sim.AnimateText(
-    text='SERVER',
-    x=800,
-    y=420,
-    fontsize=16,
-    anchor='center',
-    text_anchor='center',
-    textcolor='black'
-)
+# =============================================================================
+# FINAL STATISTICS
+# =============================================================================
 
-# Server status indicator
-sim.AnimateRectangle(
-    spec=lambda: (750, 320, 850, 380),
-    fillcolor=lambda: 'green' if current_customer is not None else 'red',
-    linecolor='black',
-    linewidth=2
-)
+print("\n" + "="*80)
+print("M/M/1 QUEUE SIMULATION RESULTS".center(80))
+print("="*80)
 
-sim.AnimateText(
-    text=lambda: 'BUSY' if current_customer is not None else 'IDLE',
-    x=800,
-    y=350,
-    fontsize=14,
-    anchor='center',
-    text_anchor='center',
-    textcolor='white'
-)
-
-# Live statistics
-sim.AnimateText(
-    text='STATISTICS',
-    x=100,
-    y=550,
-    fontsize=20,
-    textcolor='black'
-)
-
-sim.AnimateText(
-    text=lambda: f'Simulation Time: {env.now():.1f} min',
-    x=100,
-    y=500,
-    fontsize=16,
-    textcolor='black'
-)
-
-sim.AnimateText(
-    text=lambda: f'Total Arrivals: {stats["total_arrivals"]}',
-    x=100,
-    y=470,
-    fontsize=16,
-    textcolor='black'
-)
-
-sim.AnimateText(
-    text=lambda: f'Queue Length: {len(queue)}',
-    x=100,
-    y=440,
-    fontsize=16,
-    textcolor='black'
-)
-
-sim.AnimateText(
-    text=lambda: f'Customers Served: {stats["total_served"]}',
-    x=100,
-    y=410,
-    fontsize=16,
-    textcolor='black'
-)
-
-sim.AnimateText(
-    text=lambda: f'Avg Wait Time: {stats["total_wait_time"]/stats["total_served"]:.2f} min' if stats['total_served'] > 0 else 'Avg Wait Time: N/A',
-    x=100,
-    y=380,
-    fontsize=16,
-    textcolor='black'
-)
-
-sim.AnimateText(
-    text=lambda: f'Server Utilization: {(stats["total_served"] / env.now() * (1/mu)):.2%}' if env.now() > 0 else 'Server Utilization: 0%',
-    x=100,
-    y=350,
-    fontsize=16,
-    textcolor='black'
-)
-
-# Additional visual elements
-sim.AnimateText(
-    text='ARRIVALS >>',
-    x=50,
-    y=350,
-    fontsize=14,
-    textcolor='blue'
-)
-
-sim.AnimateText(
-    text='>> EXIT',
-    x=950,
-    y=350,
-    fontsize=14,
-    textcolor='green'
-)
-
-# Run simulation
-env.run(duration)
-
-# Print final statistics
-print("\n" + "="*50)
-print("M/M/1 Queue Simulation Results")
-print("="*50)
 print(f"\nSimulation Parameters:")
-print(f"  Duration: {duration} minutes")
-print(f"  Arrival Rate (lambda): {lambda_rate} customers/min")
-print(f"  Service Rate (mu): {mu} customers/min")
-print(f"  Theoretical Utilization (rho): {lambda_rate/mu:.2%}")
-print(f"\nSimulation Results:")
-print(f"  Total Arrivals: {stats['total_arrivals']}")
-print(f"  Total Served: {stats['total_served']}")
-print(f"  Average Wait Time: {stats['total_wait_time']/stats['total_served']:.2f} min" if stats['total_served'] > 0 else "  Average Wait Time: N/A")
-print(f"  Observed Utilization: {(stats['total_served'] / duration * (1/mu)):.2%}")
+print(f"  Duration:             {duration} minutes")
+print(f"  Arrival Rate (λ):     {lambda_rate} customers/min")
+print(f"  Service Rate (μ):     {mu} customers/min")
+print(f"  Theoretical Util (ρ): {lambda_rate/mu:.2%}")
+
+print(f"\nObserved Results:")
+print(f"  Total Arrivals:       {stats['total_arrivals']}")
+print(f"  Customers Served:     {stats['total_served']}")
+
+if stats['total_served'] > 0:
+    print(f"  Avg Wait Time:        {stats['total_wait_time']/stats['total_served']:.2f} min")
+    print(f"  Observed Utilization: {(stats['total_served'] / duration * (1/mu)):.2%}")
+else:
+    print(f"  Avg Wait Time:        N/A")
+    print(f"  Observed Utilization: N/A")
+
 print(f"\nQueue Statistics:")
-print(f"  Mean Queue Length: {queue.length.mean():.2f}")
-print(f"  Max Queue Length: {queue.length.max():.0f}")
-print(f"  Mean Waiting Time: {queue.length_of_stay.mean():.2f} min")
-print("="*50)
+print(f"  Mean Queue Length:    {queue.length.mean():.2f}")
+print(f"  Max Queue Length:     {queue.length.maximum():.0f}")
+print(f"  Mean Waiting Time:    {queue.length_of_stay.mean():.2f} min")
+
+# Theoretical values for comparison
+theoretical_L = lambda_rate**2 / (mu * (mu - lambda_rate))
+theoretical_Lq = lambda_rate**2 / (mu * (mu - lambda_rate))
+theoretical_W = lambda_rate / (mu * (mu - lambda_rate))
+theoretical_Wq = lambda_rate / (mu * (mu - lambda_rate))
+
+print(f"\nTheoretical Values (M/M/1 Formulas):")
+print(f"  Expected Queue Length: {theoretical_L:.2f}")
+print(f"  Expected Wait Time:    {theoretical_W:.2f} min")
+
+print("\n" + "="*80 + "\n")
