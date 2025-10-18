@@ -72,7 +72,7 @@ class Customer(sim.Component):
     def __init__(
         self,
         customer_id: int,
-        server_queue: sim.Queue,
+        server: sim.Resource,
         service_rate: float,
         stats: SimulationStats,
         *args,
@@ -83,36 +83,29 @@ class Customer(sim.Component):
 
         Args:
             customer_id: Unique customer identifier
-            server_queue: Queue to enter for service
+            server: Server resource to request
             service_rate: μ (customers per minute)
             stats: SimulationStats object for recording
         """
         super().__init__(*args, **kwargs)
         self.customer_id = customer_id
-        self.server_queue = server_queue
+        self.server = server
         self.service_rate = service_rate
         self.stats = stats
-        self.arrival_time = None
+        self.arrival_time = self.env.now()
 
     def process(self):
         """
         Customer lifecycle process:
-        1. Record arrival time
-        2. Enter server queue
-        3. Wait for service
-        4. Get served
-        5. Record statistics and exit
+        1. Request server resource (enters queue if busy)
+        2. Get served when server available
+        3. Release server
+        4. Record statistics and exit
         """
-        # Record arrival time
-        self.arrival_time = self.env.now()
+        # Request the server (this automatically queues if busy)
+        self.request(self.server)
 
-        # Enter the queue
-        self.enter(self.server_queue)
-
-        # Wait to be served (passivate until server activates us)
-        self.passivate()
-
-        # Now being served - calculate waiting time
+        # Now we have the server - calculate waiting time
         service_start_time = self.env.now()
         waiting_time = service_start_time - self.arrival_time
 
@@ -122,7 +115,10 @@ class Customer(sim.Component):
         # Hold (serve) for the service time
         self.hold(service_time)
 
-        # Service complete - record statistics
+        # Service complete - release server
+        self.release(self.server)
+
+        # Record statistics
         self.stats.record_service_complete(waiting_time, service_time)
 
 
@@ -133,7 +129,7 @@ class CustomerGenerator(sim.Component):
         self,
         arrival_rate: float,
         service_rate: float,
-        server_queue: sim.Queue,
+        server: sim.Resource,
         stats: SimulationStats,
         *args,
         **kwargs
@@ -144,13 +140,13 @@ class CustomerGenerator(sim.Component):
         Args:
             arrival_rate: λ (customers per minute)
             service_rate: μ (customers per minute) - passed to customers
-            server_queue: Queue where customers will wait
+            server: Server resource for customers
             stats: SimulationStats object for recording
         """
         super().__init__(*args, **kwargs)
         self.arrival_rate = arrival_rate
         self.service_rate = service_rate
-        self.server_queue = server_queue
+        self.server = server
         self.stats = stats
         self.customer_count = 0
 
@@ -171,7 +167,7 @@ class CustomerGenerator(sim.Component):
             self.customer_count += 1
             Customer(
                 customer_id=self.customer_count,
-                server_queue=self.server_queue,
+                server=self.server,
                 service_rate=self.service_rate,
                 stats=self.stats,
                 name=f"Customer.{self.customer_count}"
@@ -181,81 +177,7 @@ class CustomerGenerator(sim.Component):
             self.stats.record_arrival()
 
 
-class Server(sim.Component):
-    """Server process that serves customers from the queue."""
-
-    def __init__(
-        self,
-        server_queue: sim.Queue,
-        *args,
-        **kwargs
-    ):
-        """
-        Initialize server.
-
-        Args:
-            server_queue: Queue to serve customers from
-        """
-        super().__init__(*args, **kwargs)
-        self.server_queue = server_queue
-
-    def process(self):
-        """
-        Server process loop:
-        1. Wait for customer in queue
-        2. Remove customer from queue
-        3. Activate customer to start service
-        4. Wait for customer to complete service
-        5. Repeat
-        """
-        while True:
-            # Wait until there's a customer in the queue
-            while len(self.server_queue) == 0:
-                self.passivate()
-
-            # Get next customer from queue
-            customer = self.server_queue.pop()
-
-            # Activate the customer to start their service process
-            customer.activate()
-
-            # Wait a tiny amount to let the customer process
-            # (In salabim, the customer component handles its own service time)
-            self.passivate()
-
-
-class QueueMonitor(sim.Component):
-    """Monitor to wake up server when customers arrive."""
-
-    def __init__(
-        self,
-        server_queue: sim.Queue,
-        server: Server,
-        *args,
-        **kwargs
-    ):
-        """
-        Initialize queue monitor.
-
-        Args:
-            server_queue: Queue to monitor
-            server: Server to activate when customers arrive
-        """
-        super().__init__(*args, **kwargs)
-        self.server_queue = server_queue
-        self.server = server
-
-    def process(self):
-        """
-        Monitor the queue and wake up server when needed.
-        """
-        while True:
-            # Wait for queue state change
-            self.hold(0.001)  # Small polling interval
-
-            # If queue has customers and server is passive, activate server
-            if len(self.server_queue) > 0 and self.server.ispassive():
-                self.server.activate()
+# Server and QueueMonitor classes removed - using sim.Resource instead
 
 
 def validate_parameters(
@@ -469,20 +391,14 @@ def run_mm1_simulation(
     # Create statistics collector
     stats = SimulationStats()
 
-    # Create queue
-    server_queue = sim.Queue(name="ServerQueue")
-
-    # Create server
-    server = Server(server_queue=server_queue, name="Server")
-
-    # Create queue monitor to wake up server
-    monitor = QueueMonitor(server_queue=server_queue, server=server, name="QueueMonitor")
+    # Create server resource (capacity = 1 for single server)
+    server = sim.Resource(name="Server", capacity=1)
 
     # Create customer generator
     generator = CustomerGenerator(
         arrival_rate=arrival_rate,
         service_rate=service_rate,
-        server_queue=server_queue,
+        server=server,
         stats=stats,
         name="CustomerGenerator"
     )
@@ -497,8 +413,8 @@ def run_mm1_simulation(
         'customers_arrived': stats.customers_arrived,
         'customers_served': stats.customers_served,
         'avg_waiting_time': stats.get_avg_waiting_time(),
-        'avg_queue_length': server_queue.length.mean(),
-        'max_queue_length': int(server_queue.length.maximum()),
+        'avg_queue_length': server.requesters().length.mean(),
+        'max_queue_length': int(server.requesters().length.maximum()),
         'server_utilization': stats.get_server_utilization(sim_duration),
         'simulation_time': sim_duration,
         'traffic_intensity': rho,
