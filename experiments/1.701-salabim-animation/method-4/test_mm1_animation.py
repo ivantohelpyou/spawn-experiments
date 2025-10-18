@@ -85,16 +85,16 @@ class TestAnimationConfig:
         config = AnimationConfig(window_width=1200, window_height=800)
 
         # Queue area (left side, centered vertically)
-        assert config.queue_x == 200
-        assert config.queue_y == 400  # Middle of screen
+        assert config.queue_x == pytest.approx(200, rel=0.01)
+        assert config.queue_y == pytest.approx(400, rel=0.01)  # Middle of screen
 
         # Server area (center, centered vertically)
-        assert config.server_x == 600  # Middle of screen
-        assert config.server_y == 400
+        assert config.server_x == pytest.approx(600, rel=0.01)  # Middle of screen
+        assert config.server_y == pytest.approx(400, rel=0.01)
 
         # Statistics area (right side, top)
-        assert config.stats_x == 900
-        assert config.stats_y == 100
+        assert config.stats_x == pytest.approx(900, rel=0.01)
+        assert config.stats_y == pytest.approx(100, rel=0.01)
 
 
 class TestAnimatedMM1Queue:

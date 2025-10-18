@@ -370,7 +370,7 @@ def main():
     Per Specification Section 9.1: λ=0.8, μ=1.0, 60 minutes.
     """
 
-    global env, queue
+    global env, queue, server
 
     # Create simulation environment
     env = sim.Environment(trace=False, random_seed=RANDOM_SEED)
@@ -378,9 +378,6 @@ def main():
     # Add custom attributes for statistics tracking
     env.total_wait_time = 0
     env.customers_served = 0
-    env.customers_in_system = 0
-    env.service_start_time = 0
-    env.total_service_time = 0
 
     # Helper methods for statistics
     def avg_wait_time():
@@ -422,15 +419,6 @@ def main():
     # Create customer generator
     generator = CustomerGenerator()
 
-    # Monitor for tracking customers in system
-    class SystemMonitor(sim.Component):
-        def process(self):
-            while True:
-                env.customers_in_system = Customer.customer_count - env.customers_served
-                self.hold(0.1)  # Update every 0.1 time units
-
-    SystemMonitor()
-
     # Run simulation with animation (Per Spec 9.1)
     env.run(till=DURATION)
 
@@ -445,7 +433,6 @@ def main():
     print("-"*60)
     print(f"Total Arrivals:          {Customer.customer_count}")
     print(f"Customers Served:        {env.customers_served}")
-    print(f"Remaining in System:     {env.customers_in_system}")
     print(f"Final Queue Length:      {len(queue)}")
     print("-"*60)
     print(f"Avg Queue Length:        {queue.length.mean():.3f}")
