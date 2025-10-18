@@ -121,6 +121,10 @@ class Server(sim.Component):
     Single server for M/M/1 system.
     """
 
+    def setup(self):
+        """Initialize server state tracking."""
+        self.is_busy = False
+
     def process(self):
         """
         Continuously serve customers from the queue.
@@ -129,9 +133,11 @@ class Server(sim.Component):
         while True:
             if len(queue) == 0:
                 # Server idle, wait for customer
+                self.is_busy = False
                 self.passivate()
             else:
                 # Get next customer from queue
+                self.is_busy = True
                 customer = queue.pop()
                 customer.activate()
 
@@ -240,7 +246,7 @@ def setup_animation(env):
     # Server box that changes color based on state
     sim.AnimateRectangle(
         spec=(850, 220, 1000, 340),
-        fillcolor=lambda: COLOR_SERVER_BUSY if len(queue) < env.customers_in_system - len(queue) else COLOR_SERVER_IDLE,
+        fillcolor=lambda: COLOR_SERVER_BUSY if server.is_busy else COLOR_SERVER_IDLE,
         linecolor=COLOR_SERVER_BORDER,
         linewidth=3,
         screen_coordinates=True,
@@ -344,7 +350,7 @@ def setup_statistics_panel(env):
     # Row 1: Real-time metrics
     create_stat_box(0, 0, "Total Arrivals", lambda: f"{Customer.customer_count}")
     create_stat_box(0, 1, "In Queue", lambda: f"{len(queue)}")
-    create_stat_box(0, 2, "In Service", lambda: f"{1 if len(queue) < env.customers_in_system else 0}")
+    create_stat_box(0, 2, "In Service", lambda: f"{1 if server.is_busy else 0}")
     create_stat_box(0, 3, "Utilization", lambda: f"{env.server_utilization():.1f}%")
 
     # Row 2: Averages and parameters
