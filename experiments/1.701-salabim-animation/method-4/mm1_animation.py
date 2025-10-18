@@ -232,7 +232,6 @@ class AnimatedMM1Queue:
             y=config.window_height - 50,
             font='',
             fontsize=30,
-            anchor='c',
             textcolor=config.text_color
         )
 
@@ -252,7 +251,6 @@ class AnimatedMM1Queue:
             y=config.queue_y + 100,
             font='',
             fontsize=16,
-            anchor='c',
             textcolor=config.text_color
         )
 
