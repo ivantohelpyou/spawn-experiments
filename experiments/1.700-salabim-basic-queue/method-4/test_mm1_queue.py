@@ -1,3 +1,83 @@
+"""
+Test suite for M/M/1 Queue Simulation
+Using Adaptive TDD: Full testing with strategic validation
+"""
+
+import pytest
+import warnings
+from mm1_queue import MM1QueueSimulation
+
+
+class TestParameterValidation:
+    """Test parameter validation including stability checks"""
+
+    def test_valid_parameters(self):
+        """Test that valid parameters are accepted"""
+        sim = MM1QueueSimulation(
+            arrival_rate=0.8,
+            service_rate=1.0,
+            duration=480,
+            random_seed=42
+        )
+        assert sim.arrival_rate == 0.8
+        assert sim.service_rate == 1.0
+        assert sim.duration == 480
+        assert sim.random_seed == 42
+
+    def test_default_parameters(self):
+        """Test default parameter values"""
+        sim = MM1QueueSimulation()
+        assert sim.arrival_rate == 0.8
+        assert sim.service_rate == 1.0
+        assert sim.duration == 480
+        assert sim.random_seed == 42
+
+    def test_negative_arrival_rate_raises_error(self):
+        """Test that negative arrival rate raises ValueError"""
+        with pytest.raises(ValueError, match="arrival_rate must be positive"):
+            MM1QueueSimulation(arrival_rate=-0.5)
+
+    def test_zero_arrival_rate_raises_error(self):
+        """Test that zero arrival rate raises ValueError"""
+        with pytest.raises(ValueError, match="arrival_rate must be positive"):
+            MM1QueueSimulation(arrival_rate=0.0)
+
+    def test_negative_service_rate_raises_error(self):
+        """Test that negative service rate raises ValueError"""
+        with pytest.raises(ValueError, match="service_rate must be positive"):
+            MM1QueueSimulation(service_rate=-1.0)
+
+    def test_zero_service_rate_raises_error(self):
+        """Test that zero service rate raises ValueError"""
+        with pytest.raises(ValueError, match="service_rate must be positive"):
+            MM1QueueSimulation(service_rate=0.0)
+
+    def test_negative_duration_raises_error(self):
+        """Test that negative duration raises ValueError"""
+        with pytest.raises(ValueError, match="duration must be positive"):
+            MM1QueueSimulation(duration=-100)
+
+    def test_zero_duration_raises_error(self):
+        """Test that zero duration raises ValueError"""
+        with pytest.raises(ValueError, match="duration must be positive"):
+            MM1QueueSimulation(duration=0)
+
+    def test_unstable_system_warning_when_rho_equals_one(self):
+        """Test warning when ρ = λ/μ = 1.0 (critical stability)"""
+        with pytest.warns(UserWarning, match=r"System is unstable.*ρ.*1\.00"):
+            MM1QueueSimulation(arrival_rate=1.0, service_rate=1.0)
+
+    def test_unstable_system_warning_when_rho_greater_than_one(self):
+        """Test warning when ρ = λ/μ > 1.0 (unstable)"""
+        with pytest.warns(UserWarning, match=r"System is unstable.*ρ.*1\.25"):
+            MM1QueueSimulation(arrival_rate=1.25, service_rate=1.0)
+
+    def test_stable_system_no_warning(self):
+        """Test no warning when ρ < 1.0 (stable)"""
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")  # Convert warnings to errors
+            # This should not raise if no warning
+            MM1QueueSimulation(arrival_rate=0.8, service_rate=1.0)
 
 
 class TestSimulationExecution:
@@ -56,30 +136,30 @@ class TestReproducibility:
         """Test that same seed produces identical number of arrivals"""
         sim1 = MM1QueueSimulation(duration=100, random_seed=42)
         sim1.run()
-        
+
         sim2 = MM1QueueSimulation(duration=100, random_seed=42)
         sim2.run()
-        
+
         assert sim1.total_arrivals == sim2.total_arrivals
 
     def test_same_seed_produces_same_served(self):
         """Test that same seed produces identical number served"""
         sim1 = MM1QueueSimulation(duration=100, random_seed=42)
         sim1.run()
-        
+
         sim2 = MM1QueueSimulation(duration=100, random_seed=42)
         sim2.run()
-        
+
         assert sim1.total_served == sim2.total_served
 
     def test_same_seed_produces_same_statistics(self):
         """Test that same seed produces identical statistics"""
         sim1 = MM1QueueSimulation(duration=100, random_seed=42)
         sim1.run()
-        
+
         sim2 = MM1QueueSimulation(duration=100, random_seed=42)
         sim2.run()
-        
+
         assert sim1.avg_waiting_time == sim2.avg_waiting_time
         assert sim1.avg_queue_length == sim2.avg_queue_length
         assert sim1.server_utilization == sim2.server_utilization
@@ -89,10 +169,10 @@ class TestReproducibility:
         """Test that different seeds produce different results"""
         sim1 = MM1QueueSimulation(duration=100, random_seed=42)
         sim1.run()
-        
+
         sim2 = MM1QueueSimulation(duration=100, random_seed=99)
         sim2.run()
-        
+
         # At least one statistic should differ
         assert (
             sim1.total_arrivals != sim2.total_arrivals or
@@ -109,7 +189,7 @@ class TestStatisticalValidation:
         arrival_rate = 0.8
         service_rate = 1.0
         expected_rho = arrival_rate / service_rate  # 0.8
-        
+
         sim = MM1QueueSimulation(
             arrival_rate=arrival_rate,
             service_rate=service_rate,
@@ -117,7 +197,7 @@ class TestStatisticalValidation:
             random_seed=42
         )
         sim.run()
-        
+
         # Should be within 10% of theoretical value
         assert abs(sim.server_utilization - expected_rho) < 0.1
 
@@ -131,7 +211,7 @@ class TestStatisticalValidation:
             random_seed=42
         )
         sim.run()
-        
+
         # Average queue length should be positive and reasonable
         assert 0 <= sim.avg_queue_length < 10
 
@@ -150,7 +230,7 @@ class TestStatisticalValidation:
             random_seed=42
         )
         sim_low.run()
-        
+
         sim_high = MM1QueueSimulation(
             arrival_rate=0.9,
             service_rate=1.0,
@@ -158,7 +238,7 @@ class TestStatisticalValidation:
             random_seed=42
         )
         sim_high.run()
-        
+
         # Higher arrival rate should increase waiting time
         assert sim_high.avg_waiting_time > sim_low.avg_waiting_time
 
@@ -184,7 +264,7 @@ class TestResultsDisplay:
         sim = MM1QueueSimulation(duration=100, random_seed=42)
         sim.run()
         result = sim.display_results()
-        
+
         assert "Total Arrivals" in result or "arrivals" in result.lower()
         assert "Total Served" in result or "served" in result.lower()
         assert "waiting" in result.lower()
@@ -201,7 +281,7 @@ class TestResultsDisplay:
         )
         sim.run()
         result = sim.display_results()
-        
+
         # Should show lambda and mu
         assert "0.8" in result or "λ" in result
         assert "1.0" in result or "μ" in result
