@@ -66,6 +66,7 @@ customers_served = []
 queue_lengths = []
 
 # Initialize environment
+sim.yieldless(False)
 env = sim.Environment(trace=False, random_seed=random_seed)
 
 # Create server resource
