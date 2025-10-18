@@ -184,3 +184,10 @@ Results:
 {'='*60}
 """
         return result
+
+
+if __name__ == "__main__":
+    # Run simulation with default parameters
+    simulation = MM1QueueSimulation()
+    simulation.run()
+    print(simulation.display_results())
