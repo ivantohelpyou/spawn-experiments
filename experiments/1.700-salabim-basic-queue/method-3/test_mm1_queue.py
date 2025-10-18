@@ -39,3 +39,28 @@ class TestParameterValidation:
         assert sim.service_rate == 1.0
         assert sim.duration == 480
         assert sim.seed == 42
+
+
+class TestSimulationRun:
+    """Test simulation initialization and run."""
+
+    def test_run_simulation(self):
+        """Test that simulation runs without error."""
+        from mm1_queue import MM1QueueSimulation
+
+        sim = MM1QueueSimulation(arrival_rate=0.8, service_rate=1.0, duration=10)
+        results = sim.run()
+
+        # Should return results dictionary
+        assert results is not None
+        assert isinstance(results, dict)
+
+    def test_simulation_creates_environment(self):
+        """Test that simulation creates salabim environment."""
+        from mm1_queue import MM1QueueSimulation
+
+        sim = MM1QueueSimulation()
+
+        # After instantiation, should have env attribute
+        assert hasattr(sim, "env")
+        assert sim.env is not None
