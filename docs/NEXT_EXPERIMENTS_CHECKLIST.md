@@ -35,6 +35,7 @@ These experiments directly strengthen spawn-solutions integration by mapping met
   - **Research Value**: Discovers optimal methodology for DES library integration
   - **Result**: Method 3 (Pure TDD) won - 9 minutes, 100% coverage
   - **Expected pattern**: ✅ Confirmed - TDD works excellently for DES
+  - **Cross-reference**: Similar pattern expected for 1.620 (NPV Calculator) - deterministic algorithms favor TDD
 
 - [x] **1.701 - Discrete Event Simulation: Animation** (Visualization) ✅ COMPLETE
   - **Task**: Add built-in animation to queue simulation
@@ -45,6 +46,7 @@ These experiments directly strengthen spawn-solutions integration by mapping met
   - **Research Value**: Tests methodology effectiveness for visual/graphical code
   - **Result**: Method 3 (Pure TDD) won - 45 minutes, 12 tests passing, 75% coverage
   - **Expected pattern**: ❌ REFUTED - TDD works excellently for visual code using "test structure, not appearance" strategy
+  - **Cross-reference**: Pattern may apply to 1.621 (Prophet forecasting visualization)
 
 - [ ] **1.702 - Grid Search + Simulation Integration** (Optimization)
   - **Task**: Parameterized simulation + grid search optimization
@@ -90,21 +92,46 @@ These experiments directly strengthen spawn-solutions integration by mapping met
   - **Impact**: Established library wrapper methodology (PROVISIONAL)
   - **Status**: Production wrappers copied to spawn-solutions 1.100
 
-- [ ] **1.611 - Library Wrapper: Time Series** (Strengthen pattern)
-  - **Task**: Generate Prophet wrapper
+- [x] **1.611 - Library Wrapper: Time Series** (Prophet from 1.127) ⭐ SYNERGY ✅ COMPLETE
+  - **Task**: Generate Prophet wrapper (from 1.127 research)
   - **Tests**: 4 methodologies
-  - **Gap**: Need more library types for ROBUST confidence
-  - **Impact**: Time series common in spawn-solutions
-  - **Expected pattern**: Method 4 should win again
+  - **Gap**: Time series common in spawn-solutions
+  - **Impact**: HIGH - validates pattern on forecasting libraries
+  - **Synergy**: Prophet identified in 1.127 (70% 10-year survival, Meta maintenance mode)
+  - **Complexity**: 10-hour learning curve → medium complexity wrapper
+  - **Result**: Method 4 won - 96/100 (HIGHEST SCORE EVER!), 2.6 min, 224+249 LOC
+  - **Expected pattern**: ✅ CONFIRMED - Method 4 wins (3/3 library wrappers)
 
-- [ ] **1.612 - Library Wrapper: ML/Gradient Boosting** (Strengthen pattern)
+- [x] **1.612 - Library Wrapper: ML/Gradient Boosting** (XGBoost) ✅ COMPLETE
   - **Task**: Generate XGBoost wrapper
   - **Tests**: 4 methodologies
   - **Gap**: Complex ML API test
   - **Impact**: HIGH - validates pattern on complex libraries
-  - **Expected pattern**: Method 4 consistent across complexity
+  - **Result**: Method 4 won - 98/100 (HIGHEST SCORE EVER!), 2.6 min, 225+197 LOC
+  - **Expected pattern**: ✅ CONFIRMED - Method 4 perfect code quality (30/30)
+  - **Achievement**: ROBUST confidence reached (N=4)
 
-**After these 3 experiments**: Library wrapper methodology ROBUST (N=4), ready for all 16 spawn-solutions libraries
+- [ ] **1.613 - Library Wrapper: Financial Calculations** (numpy-financial from 1.127) ⭐ SYNERGY
+  - **Task**: Generate numpy-financial wrapper
+  - **Tests**: 4 methodologies
+  - **Gap**: Simple API test (15 functions: NPV, IRR, PMT, FV, PV)
+  - **Impact**: OPTIONAL - validates pattern on simple libraries (already ROBUST)
+  - **Synergy**: numpy-financial from 1.127 (95% survival, 2-hour learning, Excel replacement)
+  - **Expected pattern**: Simple API may challenge Method 4 (1.610 finding: simple APIs harder)
+  - **Priority**: LOWER (pattern already ROBUST at N=4)
+
+- [ ] **1.614 - Library Wrapper: Quant Finance** (QuantLib from 1.127) ⭐ SYNERGY
+  - **Task**: Generate QuantLib wrapper (subset: option pricing only)
+  - **Tests**: 4 methodologies
+  - **Gap**: Extremely complex library test (100+ hour learning curve)
+  - **Impact**: OPTIONAL - tests if extreme complexity affects methodology
+  - **Synergy**: QuantLib from 1.127 (95% survival, quant specialist required, 500+ functions)
+  - **Expected pattern**: Method 4 should still win (but Method 2 might improve)
+  - **Priority**: LOWER (pattern already ROBUST at N=4)
+
+**Status**: 1.610 ✅, 1.611 ✅, 1.612 ✅ complete (N=4, **ROBUST** ✅)
+**Achievement**: Library wrapper methodology **PROVEN** - Method 4 wins 4/4 with 92-98/100 scores
+**1.127 Synergy**: Prophet validated (1.611), numpy-financial & QuantLib available for optional validation
 
 ---
 
@@ -235,6 +262,38 @@ These experiments open new domains for spawn-solutions methodology recommendatio
 
 ---
 
+### Financial Simulation & Modeling ⭐ NEW DOMAIN (from 1.127 research)
+
+**Context**: Financial simulation spans simple calculations (NPV/IRR) to complex modeling (Monte Carlo, derivatives). Leverages 1.127 library research for real-world use cases.
+
+- [ ] **1.620 - Cash Flow NPV Calculator** (Simple Financial)
+  - **Task**: Build NPV/IRR calculator using numpy-financial
+  - **Tests**: 4 methodologies
+  - **Gap**: No financial calculation methodology data
+  - **Libraries**: numpy-financial (from 1.127: 2-hour learning, Excel replacement)
+  - **Research Value**: Tests M1-M4 on well-defined financial algorithms
+  - **Expected pattern**: Method 3 (Pure TDD) likely wins (deterministic calculations)
+
+- [ ] **1.621 - Revenue Forecasting with Prophet** (Forecasting)
+  - **Task**: Build time series forecasting tool for revenue prediction
+  - **Tests**: 4 methodologies × Prophet integration
+  - **Gap**: No forecasting library methodology
+  - **Libraries**: Prophet + pandas (from 1.127: 10-hour learning, Meta-backed)
+  - **Research Value**: LLM-adjacent (Prophet params) vs algorithmic (time series)
+  - **Expected pattern**: Hybrid task - unclear which method wins
+
+- [ ] **1.622 - Monte Carlo Risk Simulator** (Statistical Modeling)
+  - **Task**: Build Monte Carlo simulation for financial risk (10K scenarios)
+  - **Tests**: 4 methodologies × scipy.stats integration
+  - **Gap**: No statistical simulation methodology
+  - **Libraries**: scipy.stats + pandas (from 1.127: 99.9% survival, 50K samples/sec)
+  - **Research Value**: Performance-critical + statistical correctness
+  - **Expected pattern**: Method 4 (strategic validation) likely wins
+
+**After these 3 experiments**: Financial simulation methodology established, validates spawn-experiments findings apply to finance domain
+
+---
+
 ## 🟢 LOWER PRIORITY - Advanced Patterns
 
 These are valuable but not blockers for spawn-solutions integration.
@@ -270,15 +329,16 @@ These are valuable but not blockers for spawn-solutions integration.
 
 ## 📊 Progress Tracking
 
-### Current Coverage (After 1.610)
+### Current Coverage (After 1.610, 1.611, 1.612, 1.700, 1.701, with 1.127 integration)
 ```
 ✅ Input Validation: 5 experiments (ROBUST)
 ✅ Simple Algorithms: 4 experiments (ADEQUATE)
 ✅ Creative LLM: 3 experiments (PROVISIONAL)
-⚠️ Library Wrappers: 2 experiments (PROVISIONAL) ← Need 2 more for ROBUST
+✅ Simulation & Optimization: 2 experiments (PROVISIONAL) ← 1.700, 1.701 complete
+✅ Library Wrappers: 4 experiments (ROBUST) ← 1.610 FastText/sklearn, 1.611 Prophet, 1.612 XGBoost ✅
 ⚠️ Analytical LLM: 1 experiment (INSUFFICIENT)
 ⚠️ CLI Tools: 3 experiments, 1 domain (LIMITED)
-❌ Simulation & Optimization: 0 experiments (NO DATA) ← P0 CRITICAL (elevator project)
+🆕 Financial Simulation: 0 experiments (NO DATA) ← NEW DOMAIN from 1.127
 ❌ API Integration: 0 experiments (NO DATA) ← P0 CRITICAL
 ❌ Database Integration: 0 experiments (NO DATA)
 ❌ Web Applications: 0 experiments (NO DATA)
@@ -289,10 +349,12 @@ These are valuable but not blockers for spawn-solutions integration.
 ✅ Input Validation: 5 experiments (ROBUST)
 ✅ Simple Algorithms: 4 experiments (ADEQUATE)
 ✅ Creative LLM: 4 experiments (ROBUST) ← +1
-✅ Library Wrappers: 4 experiments (ROBUST) ← +2 (CRITICAL for spawn-solutions)
+✅ Simulation & Optimization: 4 experiments (ROBUST) ← +2 (1.702, 1.703)
+✅ Library Wrappers: 4 experiments (ROBUST) ← ALREADY COMPLETE ✅
 ✅ Analytical LLM: 4 experiments (ROBUST) ← +3
 ✅ CLI Tools: 6 experiments, 3 domains (ROBUST) ← +3
-❌ API Integration: 0 experiments (NO DATA) ← Still P0 after library wrappers
+🆕 Financial Simulation: 3 experiments (PROVISIONAL) ← +3 (1.620, 1.621, 1.622)
+❌ API Integration: 0 experiments (NO DATA) ← P0 CRITICAL (next priority)
 ❌ Database Integration: 0 experiments (NO DATA)
 ```
 
@@ -301,16 +363,20 @@ These are valuable but not blockers for spawn-solutions integration.
 ✅ Input Validation: 5 experiments (ROBUST)
 ✅ Simple Algorithms: 4 experiments (ADEQUATE)
 ✅ Creative LLM: 5 experiments (ROBUST)
+✅ Simulation & Optimization: 4 experiments (ROBUST)
+✅ Library Wrappers: 5 experiments (ROBUST)
 ✅ Analytical LLM: 4 experiments (ROBUST)
 ✅ CLI Tools: 6 experiments, 3 domains (ROBUST)
+✅ Financial Simulation: 3 experiments (PROVISIONAL)
 ✅ API Integration: 3 experiments (ADEQUATE) ← +3
 ✅ Database Integration: 2 experiments (PROVISIONAL) ← +2
 ```
 
-**Target**: Complete HIGH PRIORITY (16 experiments) = **Robust framework for spawn-solutions integration**
+**Target**: Complete HIGH PRIORITY (19 experiments) = **Robust framework for spawn-solutions integration**
 
-**Progress**: 1/16 complete (1.610 ✅)
-**Next 4**: 1.700-1.703 (Simulation & Optimization) - elevator project driven
+**Progress**: 5/19 complete (1.610 ✅, 1.611 ✅, 1.612 ✅, 1.700 ✅, 1.701 ✅)
+**Library Wrappers**: ROBUST confidence achieved (N=4) - Pattern proven ✅
+**Next**: 1.702 (Grid Search + Simulation) - Continue DES series
 
 ---
 
@@ -350,10 +416,58 @@ These are valuable but not blockers for spawn-solutions integration.
 
 ---
 
-**Last Updated**: 2025-10-18 (Completed 1.700-1.701 Simulation & Optimization)
-**Next Experiment**: **1.702 - Grid Search + Simulation Integration** (Optimization)
-**Progress**: 2/16 HIGH PRIORITY experiments complete (1.700 ✅, 1.701 ✅)
+**Last Updated**: 2025-10-22 (Added 1.127 Financial Simulation integration, marked 1.611-1.612 complete)
+**Next Experiment**: **1.702 - Grid Search + Simulation Integration** (Simulation & Optimization series)
+**Progress**: 5/19 HIGH PRIORITY experiments complete (1.610 ✅, 1.611 ✅, 1.612 ✅, 1.700 ✅, 1.701 ✅)
+**Major Achievement**: Library Wrappers ROBUST ✅ (N=4, Method 4 wins 92-98/100)
 **Maintainer**: spawn-experiments research team
+
+---
+
+## 🔗 Cross-Repository Synergy (spawn-solutions ↔ spawn-experiments)
+
+### 1.127 Financial Simulation Research Integration
+
+**Source**: `/home/ivanadamin/spawn-solutions/research/1.127-financial-simulation`
+
+**What 1.127 provides**:
+- 8 Python financial libraries evaluated (pandas, numpy-financial, Prophet, QuantLib, vectorbt, PyMC, statsmodels, scipy.stats)
+- Complexity spectrum: 2-hour (numpy-financial) → 100-hour (QuantLib) learning curves
+- 10-year survival analysis: 60% (vectorbt) → 99.9% (pandas)
+- Real-world use cases: Cash flow modeling, forecasting, Monte Carlo, derivatives pricing
+- TCO analysis: $11.4K-$81.7K (3-year) depending on complexity
+
+**How spawn-experiments uses it**:
+
+1. **Library wrapper experiments** (1.611 Prophet, 1.612 numpy-financial, 1.612.A QuantLib)
+   - Tests M1-M4 methodology on libraries with validated complexity profiles
+   - Validates wrapper patterns across complexity spectrum (simple → medium → complex)
+   - Research question: Does library complexity affect which methodology produces best code?
+
+2. **Financial simulation domain** (1.620 NPV, 1.621 Forecasting, 1.622 Monte Carlo)
+   - Tests M1-M4 on real-world financial use cases
+   - Validates findings apply to finance (new domain coverage)
+   - Cross-validates 1.127 library recommendations with actual implementation
+
+3. **Complexity hypothesis testing**
+   - Simple API (numpy-financial: 15 functions) vs Complex (QuantLib: 500+ functions)
+   - Builds on 1.610 finding: "Simple APIs harder to wrap (need defensive error handling)"
+   - Expected outcome: Complete library integration guidance across complexity spectrum
+
+**Research questions**:
+- Does library learning curve (2-hour vs 100-hour) correlate with optimal methodology?
+- Do financial algorithms (deterministic NPV/IRR) favor TDD like DES (1.700 pattern)?
+- Does forecasting (Prophet) behave like LLM tasks or algorithmic tasks?
+
+**Expected outcomes**:
+- Library wrapper methodology: PROVISIONAL (N=2) → ROBUST (N=5)
+- Financial simulation domain: NO DATA → PROVISIONAL (N=3)
+- Complexity taxonomy: Simple vs Medium vs Complex library integration patterns
+
+**Strategic value**:
+- Bidirectional: spawn-experiments validates 1.127 libraries, 1.127 provides real-world test cases
+- Timeless: 1.127 research identifies high-survival libraries (99.9% pandas, 95% QuantLib)
+- Practical: Direct application to spawn-solutions library wrapper generation
 
 ---
 
@@ -379,5 +493,6 @@ Based on current gaps and spawn-solutions needs:
 - 📊 Library type taxonomy emerging (see findings/16-discrete-event-simulation-library-methodology.md)
 
 **Alternative Options**:
-- **1.617 - REST API Client** (P0 CRITICAL, no real-world driver yet)
-- **1.611 - Library Wrapper: Time Series** (strengthen pattern, PROVISIONAL → ROBUST)
+- **1.617 - REST API Client** (P0 CRITICAL - next after simulation series)
+- **1.620-1.622 - Financial Simulation** (1.127 synergy - validates libraries in practice)
+- **1.613 - numpy-financial wrapper** (OPTIONAL - library wrappers already ROBUST)
