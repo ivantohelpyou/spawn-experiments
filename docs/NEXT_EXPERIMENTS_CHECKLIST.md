@@ -36,14 +36,15 @@ These experiments directly strengthen spawn-solutions integration by mapping met
   - **Result**: Method 3 (Pure TDD) won - 9 minutes, 100% coverage
   - **Expected pattern**: ✅ Confirmed - TDD works excellently for DES
 
-- [ ] **1.701 - Discrete Event Simulation: Animation** (Visualization)
+- [x] **1.701 - Discrete Event Simulation: Animation** (Visualization) ✅ COMPLETE
   - **Task**: Add built-in animation to queue simulation
   - **Tests**: 4 methodologies × animation integration = 4 implementations
   - **Gap**: No visualization methodology for simulation
   - **Generic Applications**: Teaching DES concepts, stakeholder demos, debugging simulation logic, visual presentations
   - **Example Use Cases**: Any queuing system visualization (retail, healthcare, manufacturing, customer service)
   - **Research Value**: Tests methodology effectiveness for visual/graphical code
-  - **Expected pattern**: Unknown - visual correctness vs development speed trade-off
+  - **Result**: Method 3 (Pure TDD) won - 45 minutes, 12 tests passing, 75% coverage
+  - **Expected pattern**: ❌ REFUTED - TDD works excellently for visual code using "test structure, not appearance" strategy
 
 - [ ] **1.702 - Grid Search + Simulation Integration** (Optimization)
   - **Task**: Parameterized simulation + grid search optimization
@@ -349,9 +350,9 @@ These are valuable but not blockers for spawn-solutions integration.
 
 ---
 
-**Last Updated**: 2025-10-18 (Added 1.700-1.703 Simulation & Optimization)
-**Next Experiment**: **1.700 - Discrete Event Simulation: Basic Queue** (P0 CRITICAL - elevator project driver)
-**Progress**: 1/16 HIGH PRIORITY experiments complete
+**Last Updated**: 2025-10-18 (Completed 1.700-1.701 Simulation & Optimization)
+**Next Experiment**: **1.702 - Grid Search + Simulation Integration** (Optimization)
+**Progress**: 2/16 HIGH PRIORITY experiments complete (1.700 ✅, 1.701 ✅)
 **Maintainer**: spawn-experiments research team
 
 ---
@@ -360,16 +361,22 @@ These are valuable but not blockers for spawn-solutions integration.
 
 Based on current gaps and spawn-solutions needs:
 
-**🚀 RECOMMENDED: 1.700 - Discrete Event Simulation: Basic Queue**
-- P0 CRITICAL gap (Simulation & Optimization N=0)
-- **Real-world driver**: $12.5k elevator optimization project starting soon
-- Validates salabim library selection (1.120 research)
-- Discovers optimal methodology for DES implementation
-- Feeds directly into spawn-solutions application (not abstract research)
+**🚀 RECOMMENDED: 1.702 - Grid Search + Simulation Integration**
+- P0 CRITICAL gap continuation (Simulation & Optimization N=2, need N=4 for ROBUST)
+- **Builds on**: 1.700 (basic queue) + 1.701 (animation)
+- Validates Method 3 (Pure TDD) pattern for DES + optimization coupling
+- Generic building block for parameter tuning in any simulation model
+- Tests complex multi-library integration (salabim + grid search + pandas)
 
-**Value**: Research + Application in one workflow
-- spawn-experiments: Discover methodology for salabim
-- spawn-solutions: Apply findings to elevator project Week 1
+**Value**: Strengthen DES library methodology (PROVISIONAL → STRENGTHENED)
+- spawn-experiments: Confirm Method 3 advantage for DES libraries
+- spawn-solutions: Generic optimization pattern for all simulation projects
+
+**Key Findings from 1.700-1.701**:
+- ✅ Method 3 (Pure TDD) wins for DES libraries (2/2 experiments)
+- ✅ "Test structure, not appearance" works for visual code
+- ⚠️ Different from API wrappers (where Method 4 wins)
+- 📊 Library type taxonomy emerging (see findings/16-discrete-event-simulation-library-methodology.md)
 
 **Alternative Options**:
 - **1.617 - REST API Client** (P0 CRITICAL, no real-world driver yet)
