@@ -17,6 +17,37 @@ After testing simulation and optimization integration across 4 experiments (basi
 
 **Critical Insight**: Simulation + optimization is fundamentally algorithmic → TDD advantage dominates library integration complexity.
 
+### What Each Experiment Tests (Progressive Complexity)
+
+**1.700 - Basic M/M/1 Queue** (Foundation):
+- **Functionality**: Single-server queue simulation with Poisson arrivals and exponential service
+- **Libraries**: salabim (DES core)
+- **Tests**: Basic simulation mechanics, statistical validation, theoretical alignment (ρ = λ/μ)
+- **Complexity**: Simple stochastic system (100-200 LOC)
+
+**1.701 - M/M/1 Queue + Animation** (Visualization):
+- **Functionality**: Same queue + real-time visual animation
+- **Added**: salabim animation (AnimateQueue, AnimateText, AnimateMonitor)
+- **Tests**: Visual code testing ("test structure, not appearance"), animation object creation
+- **Complexity**: Graphics integration (200-400 LOC)
+
+**1.702 - M/M/1 + Grid Search** (Optimization):
+- **Functionality**: Parameterized queue + exhaustive search for optimal service rate
+- **Added**: pandas (data storage), grid search logic, constraint handling (0.70 ≤ ρ ≤ 0.85)
+- **Tests**: Grid search correctness, multi-library coordination, constraint validation, 21-point exhaustive search
+- **Complexity**: Multi-library optimization (250-350 LOC)
+
+**1.703 - M/M/1 + scipy.optimize** (Advanced Optimization):
+- **Functionality**: Parameterized queue + derivative-free optimization (Nelder-Mead)
+- **Added**: scipy.optimize, penalty method for constraints, convergence criteria
+- **Tests**: Objective function correctness, optimization convergence, constraint penalties, stochastic objective handling
+- **Complexity**: Scientific computing integration (250-350 LOC)
+- **Efficiency**: 6 evaluations (71.4% improvement over grid search!)
+
+**Progression Pattern**: Basic → Visualization → Optimization → Scientific Computing
+
+Each experiment builds on the previous, adding layers of complexity while maintaining the core M/M/1 simulation. This progression validates that Method 3's advantage **scales** with increasing complexity rather than diminishing.
+
 ---
 
 ## 1. Primary Finding: Method 3 Wins for Simulation + Optimization
