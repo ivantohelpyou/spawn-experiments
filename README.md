@@ -243,6 +243,27 @@ All experiments follow rigorous protocols:
 
 ---
 
+## 📋 Repository Conventions
+
+### Cross-Repository References
+
+When referencing experiments across spawn repositories, use these prefixes:
+
+- **`E1.xxx`** or **`1.xxx`** = spawn-experiments (this repo)
+  - Example: `E1.703` or `1.703` refers to scipy.optimize experiment in this repo
+
+- **`S1.xxx`** = spawn-solutions (sibling repo)
+  - Example: `S1.127` refers to financial simulation research in spawn-solutions
+
+**Usage in documentation:**
+```markdown
+✅ GOOD: "Building on S1.127 financial research, we created E1.620 NPV Calculator"
+✅ GOOD: "Experiment 1.703 integrates scipy.optimize with salabim"
+❌ AVOID: "1.127" without context (ambiguous which repo)
+```
+
+---
+
 ## 🔗 Resources
 
 **Core Documentation:**
