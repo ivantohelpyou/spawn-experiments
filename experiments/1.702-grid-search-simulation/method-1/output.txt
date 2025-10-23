@@ -1,0 +1,41 @@
+
+Running Grid Search Optimization for M/M/1 Queue...
+Testing 14 service rates: 0.85 to 1.50
+
+======================================================================
+GRID SEARCH OPTIMIZATION RESULTS
+======================================================================
+
+Search Space: μ ∈ [0.85, 1.50], step=0.05 (14 points)
+Fixed Parameters: λ=0.8, Duration=480 min, Seed=42
+Target Utilization: 0.70 ≤ ρ ≤ 0.85
+
+--- Results Table ---
+  mu      rho  avg_wait_time  avg_queue_length  server_utilization  total_arrivals  feasible
+0.85 0.941176       7.678971          5.988932            0.906368             371     False
+0.90 0.888889      13.469820         13.786324            0.932632             406     False
+0.95 0.842105       2.267873          1.686731            0.747086             357      True
+1.00 0.800000       2.193181          1.629633            0.683862             353      True
+1.05 0.761905       2.387370          1.842906            0.725708             367      True
+1.10 0.727273       1.552376          1.170750            0.660448             362      True
+1.15 0.695652       2.249497          1.851149            0.780781             395     False
+1.20 0.666667       1.423562          1.140117            0.698662             384     False
+1.25 0.640000       2.472161          2.060134            0.740808             400     False
+1.30 0.615385       1.273206          1.015913            0.641304             383     False
+1.35 0.592593       0.673420          0.510943            0.540696             363     False
+1.40 0.571429       0.617941          0.471925            0.523400             364     False
+1.45 0.551724       0.658165          0.508706            0.536448             371     False
+1.50 0.533333       0.585146          0.455816            0.507214             368     False
+
+--- Optimal Solution ---
+Best Service Rate (μ): 1.10 customers/minute
+Server Utilization (ρ): 0.727 (72.7%)
+Average Waiting Time: 1.55 minutes
+Average Queue Length: 1.17 customers
+
+--- Comparison ---
+Total Configurations Tested: 14
+Feasible Configurations: 4 (within target utilization)
+Best vs Worst (feasible): 35.0% wait time improvement
+======================================================================
+
