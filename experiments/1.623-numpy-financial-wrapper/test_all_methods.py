@@ -1,7 +1,13 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --with numpy-financial python3
+# /// script
+# dependencies = ["numpy-financial"]
+# ///
 """
 Side-by-side comparison of all 4 methodology implementations
 Tests identical inputs across all methods and compares outputs
+
+Usage:
+  uv run test_all_methods.py
 """
 
 import sys
