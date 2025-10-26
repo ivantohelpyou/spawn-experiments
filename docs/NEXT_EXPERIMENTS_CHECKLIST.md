@@ -143,15 +143,18 @@ These experiments directly strengthen spawn-solutions integration by mapping met
 
 ### LLM Domain Boundary (Strengthen Finding #09)
 
-**Context**: We know Method 2 works for creative tasks (+22-36% speed) and FAILS for analytical tasks (-34% speed). Need to map the boundary.
+**Context**: We know Method 2 works for creative tasks. Need to map creative vs analytical boundary.
 
-- [ ] **1.613 - Text Summarization** (Analytical LLM)
-  - **Task**: Summarize articles/documents using LLM
-  - **Tests**: Creative vs extractive summarization
+- [x] **1.613 - Text Summarization** (Creative LLM CONFIRMED!) ✅ COMPLETE
+  - **Task**: Summarize articles/documents using LLM (llama3.2 via ollama)
+  - **Tests**: 4 methodologies × 3 styles (concise, detailed, bullet_points)
   - **Gap**: Is summarization creative or analytical?
-  - **Impact**: Clarifies LLM task classification
-  - **Prompt level**: A (baseline) vs B (optimized)
-  - **Expected pattern**: Analytical → Method 4 optimal
+  - **Impact**: Extends LLM creative pattern beyond poetry
+  - **Result**: Method 2 won - 96/100, 8m 9s, 2,641 LOC, 40/40 tests
+  - **Expected pattern**: ❌ WRONG PREDICTION - Predicted analytical (Method 4), was creative (Method 2)
+  - **Key Finding**: Summarization is CREATIVE (synthesis, judgment, style) not analytical (extraction)
+  - **Achievement**: LLM Creative pattern ROBUST (N=4, 100% consistency)
+  - **Winning Factors**: Anti-preamble engineering, sophisticated prompts, comprehensive edge cases
 
 - [ ] **1.614 - Code Generation** (Creative or Analytical?)
   - **Task**: Generate code from natural language specs
@@ -159,25 +162,32 @@ These experiments directly strengthen spawn-solutions integration by mapping met
   - **Gap**: Where does code generation fall on spectrum?
   - **Impact**: High - critical for spawn-solutions library wrappers
   - **Prompt level**: A vs B
-  - **Expected pattern**: Simple=analytical, complex=creative?
+  - **Expected pattern**: Simple=analytical?, complex=creative?
 
-- [ ] **1.615 - Data Extraction** (Analytical LLM)
+- [ ] **1.615 - Data Extraction** (Analytical LLM) ⭐ HIGHEST PRIORITY
   - **Task**: Extract structured data from unstructured text
   - **Tests**: JSON extraction, entity recognition
-  - **Gap**: Confirm analytical pattern holds
+  - **Gap**: Test analytical hypothesis (or disprove category entirely)
   - **Impact**: Common spawn-solutions use case
   - **Prompt level**: A vs B
-  - **Expected pattern**: Analytical → Method 4 optimal, avoid Method 2
+  - **Expected pattern**: Analytical → Method 4 optimal (if analytical pattern exists)
+  - **Priority**: CRITICAL - Need to establish if analytical LLM tasks exist
 
 - [ ] **1.616 - Story Generation** (Creative LLM)
   - **Task**: Generate narrative stories from prompts
   - **Tests**: Short stories with character/plot
-  - **Gap**: Confirm creative pattern holds beyond poetry
+  - **Gap**: Reinforces creative pattern (N=5)
   - **Impact**: Validates creative domain boundary
   - **Prompt level**: A vs B
   - **Expected pattern**: Creative → Method 2 optimal
 
-**After these 4 experiments**: Map clear LLM task taxonomy (creative vs analytical) with 8 data points (4 creative, 4 analytical)
+**Status**: 1.613 ✅ complete - Text summarization confirmed CREATIVE
+**Achievement**: LLM Creative Tasks pattern **ROBUST** (N=4, 100% consistency)
+- Poetry tasks: Haiku (95/100), Iambic (88/100), Limerick (92/100)
+- Text Summarization: 96/100 ← NEW
+- Pattern: Method 2 wins 88-96/100 for synthesis/judgment/style tasks
+
+**Next Priority**: 1.615 (Data Extraction) to test if analytical LLM category exists or if all LLM tasks are creative
 
 ---
 
