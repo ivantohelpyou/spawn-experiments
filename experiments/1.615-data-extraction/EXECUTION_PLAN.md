@@ -34,6 +34,25 @@
 
 ---
 
+## Execution Strategy: PARALLEL (Not Sequential!)
+
+**CRITICAL**: All 4 methods must execute **in parallel** to prevent context contamination.
+
+**Why parallel?**
+- ✅ No learning from previous methods
+- ✅ No prompt refinement between attempts
+- ✅ Fair apples-to-apples comparison
+- ✅ Same approach as successful 1.608 poetry experiments
+
+**How to execute in parallel**:
+- Use 4 separate Task agents (Claude Code)
+- OR use 4 separate Claude sessions (browser tabs)
+- All start from same TASK_SPECIFICATION.md
+- No cross-talk or visibility between sessions
+- Evaluate all together after completion
+
+---
+
 ## Execution Phases
 
 ### Phase 0: Setup (15 minutes)
@@ -62,9 +81,19 @@
 
 ---
 
-### Phase 1: Method 1 - Immediate Implementation (8-12 min)
+### Phase 1: Parallel Execution - ALL 4 METHODS (45-60 min)
+
+**Execute all 4 methods simultaneously using separate contexts**
+
+**IMPORTANT**: Do NOT execute sequentially. Launch all 4 at once.
+
+---
+
+#### Method 1: Immediate Implementation (8-12 min)
 
 **Methodology**: Write working code immediately, minimal testing
+
+**Execution Context**: Separate Task agent or Claude session
 
 **Prompt Template**:
 ```
@@ -102,9 +131,11 @@ Start immediately. Get it working quickly.
 
 ---
 
-### Phase 2: Method 2 - Specification-Driven (14-18 min)
+#### Method 2: Specification-Driven (14-18 min)
 
 **Methodology**: Write complete specification first, then implement
+
+**Execution Context**: Separate Task agent or Claude session (no visibility to M1)
 
 **Prompt Template**:
 ```
@@ -149,9 +180,11 @@ Use llama3.2 model (explicit).
 
 ---
 
-### Phase 3: Method 3 - Pure TDD (10-14 min)
+#### Method 3: Pure TDD (10-14 min)
 
 **Methodology**: Write tests first, implement to make them pass
+
+**Execution Context**: Separate Task agent or Claude session (no visibility to M1/M2)
 
 **Prompt Template**:
 ```
@@ -197,9 +230,11 @@ Follow TDD strictly - NO implementation before tests!
 
 ---
 
-### Phase 4: Method 4 - Adaptive TDD (12-16 min)
+#### Method 4: Adaptive TDD (12-16 min)
 
 **Methodology**: Strategic testing focused on high-risk areas
+
+**Execution Context**: Separate Task agent or Claude session (no visibility to M1/M2/M3)
 
 **Prompt Template**:
 ```
@@ -243,7 +278,9 @@ Use llama3.2 model. Be pragmatic - test what matters most.
 
 ---
 
-### Phase 5: Evaluation (45-60 min)
+### Phase 2: Evaluation (45-60 min)
+
+**After all 4 methods complete**, evaluate together:
 
 **5.1: Functional Testing (20 min)**
 
@@ -320,7 +357,7 @@ For each method, test all 30 test cases from TASK_SPECIFICATION.md:
 
 ---
 
-### Phase 6: Reporting (30 min)
+### Phase 3: Reporting (30 min)
 
 **6.1: Score Calculation (5 min)**
 
@@ -392,52 +429,81 @@ Update `docs/NEXT_EXPERIMENTS_CHECKLIST.md`:
 | Phase | Activity | Duration |
 |-------|----------|----------|
 | 0 | Setup | 15 min |
-| 1 | Method 1 (Immediate) | 8-12 min |
-| 2 | Method 2 (Specification) | 14-18 min |
-| 3 | Method 3 (Pure TDD) | 10-14 min |
-| 4 | Method 4 (Adaptive TDD) | 12-16 min |
-| 5 | Evaluation | 45-60 min |
-| 6 | Reporting | 30 min |
-| **TOTAL** | | **3-4 hours** |
+| 1 | **All 4 Methods (PARALLEL)** | 45-60 min |
+|   | ↳ Method 1 (Immediate) | 8-12 min |
+|   | ↳ Method 2 (Specification) | 14-18 min |
+|   | ↳ Method 3 (Pure TDD) | 10-14 min |
+|   | ↳ Method 4 (Adaptive TDD) | 12-16 min |
+| 2 | Evaluation | 45-60 min |
+| 3 | Reporting | 30 min |
+| **TOTAL** | | **2.5-3 hours** |
+
+**Note**: Parallel execution saves 30-45 minutes vs sequential!
 
 ---
 
 ## Execution Notes
 
-### Parallel vs Sequential
+### Parallel Execution (REQUIRED)
 
-**Recommended: Sequential execution**
-- Prevents context bleeding between methods
-- Clearer time tracking
-- Fair comparison (no learning from previous methods)
+**How to execute in parallel**:
 
-**Order**: M1 → M2 → M3 → M4 (complexity progression)
+**Option A: Task Agents (Recommended for Claude Code)**
+```bash
+# Launch 4 Task agents simultaneously in one message
+# Each agent gets TASK_SPEC + methodology-specific prompt
+# All execute independently
+# Collect results when all complete
+```
+
+**Option B: Separate Claude Sessions**
+```bash
+# Open 4 browser tabs/windows
+# Paste same TASK_SPECIFICATION.md in each
+# Add methodology-specific prompt (M1/M2/M3/M4)
+# Execute all at same time
+# Copy results to method-N/ directories
+```
+
+**Option C: Sequential with Hard Context Reset (Fallback)**
+```bash
+# If parallel truly impossible:
+# COMPLETELY clear context between methods
+# No looking at previous code AT ALL
+# Start fresh from TASK_SPEC each time
+# But parallel is strongly preferred!
+```
 
 ### Context Isolation
 
-**IMPORTANT**: Between methods, clear context:
-- New terminal session (or clear history)
-- No looking at previous method's code
-- Start fresh from TASK_SPECIFICATION.md each time
+**CRITICAL**: Each method must be executed in complete isolation:
+- ✅ No visibility into other methods' code
+- ✅ No learning from previous attempts
+- ✅ Same starting point (TASK_SPECIFICATION.md)
+- ✅ Same controlled variable (llama3.2)
 
 ### Git Workflow
 
-**Option A: Single branch, sequential commits**
+**Parallel execution workflow**:
 ```bash
-# After each method:
-git add method-N/
-git commit -m "Impl: Method N - Data Extraction (TIME_TAKEN)"
+# After ALL 4 methods complete:
+git add experiments/1.615-data-extraction/method-*/
+git commit -m "Impl: All 4 methods - Data Extraction (parallel execution)
+
+M1: X min
+M2: X min
+M3: X min
+M4: X min"
 ```
 
-**Option B: Separate branches, merge later**
+**Alternative: Separate commits per method**:
 ```bash
-git checkout -b exp-1615-method-1
-# Implement M1
-git commit -m "Impl: Method 1"
+# Commit each method as it completes
+git add method-1/
+git commit -m "Impl: Method 1 (X min)"
 
-git checkout exp-1615-data-extraction
-git checkout -b exp-1615-method-2
-# Implement M2
+git add method-2/
+git commit -m "Impl: Method 2 (X min)"
 # ... etc
 ```
 
