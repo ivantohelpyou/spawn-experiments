@@ -58,3 +58,53 @@ def test_user_unique_email(session):
 
     with pytest.raises(IntegrityError):
         session.commit()
+
+
+# Test timestamp auto-population
+def test_user_timestamps_auto_populate(session):
+    """Test that created_at and updated_at are automatically set."""
+    from models import User
+    from datetime import datetime, timezone
+
+    user = User(username='johndoe', email='john@example.com')
+    session.add(user)
+    session.commit()
+
+    assert user.created_at is not None
+    assert user.updated_at is not None
+    assert isinstance(user.created_at, datetime)
+    assert isinstance(user.updated_at, datetime)
+
+
+# RED PHASE: Test Post model with foreign key relationship
+def test_post_requires_author(session):
+    """Test that a post requires a valid author."""
+    from models import Post
+
+    # Try to create a post without an author
+    post = Post(title='Test Post', slug='test-post', content='Test content')
+    session.add(post)
+
+    # Should fail because author_id is required
+    with pytest.raises(IntegrityError):
+        session.commit()
+
+
+def test_post_unique_slug(session):
+    """Test that post slugs must be unique."""
+    from models import User, Post
+
+    user = User(username='johndoe', email='john@example.com')
+    session.add(user)
+    session.commit()
+
+    post1 = Post(title='Test Post', slug='test-post', content='Content 1', author_id=user.id)
+    session.add(post1)
+    session.commit()
+
+    # Try to create another post with the same slug
+    post2 = Post(title='Another Post', slug='test-post', content='Content 2', author_id=user.id)
+    session.add(post2)
+
+    with pytest.raises(IntegrityError):
+        session.commit()
