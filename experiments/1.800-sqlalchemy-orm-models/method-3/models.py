@@ -33,9 +33,22 @@ class User(Base):
         return f"<User(id={self.id}, username='{self.username}')>"
 
 
+# Association table for many-to-many relationship between Post and Tag
+post_tag = Table(
+    'post_tag',
+    Base.metadata,
+    mapped_column('post_id', ForeignKey('posts.id', ondelete='CASCADE'), primary_key=True),
+    mapped_column('tag_id', ForeignKey('tags.id', ondelete='CASCADE'), primary_key=True),
+    mapped_column('created_at', DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+)
+
+
 class Post(Base):
     """Post model for blog articles."""
     __tablename__ = 'posts'
+    __table_args__ = (
+        CheckConstraint('view_count >= 0', name='check_view_count_non_negative'),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
@@ -51,6 +64,7 @@ class Post(Base):
     # Relationships
     author: Mapped["User"] = relationship(back_populates="posts")
     comments: Mapped[list["Comment"]] = relationship(back_populates="post", cascade="all, delete-orphan")
+    tags: Mapped[list["Tag"]] = relationship(secondary=post_tag, back_populates="posts")
 
     def __repr__(self) -> str:
         return f"<Post(id={self.id}, title='{self.title}', slug='{self.slug}')>"

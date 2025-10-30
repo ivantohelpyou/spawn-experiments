@@ -67,6 +67,43 @@ class User(Base, TimestampMixin):
     full_name: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
-    # Relationships will be added when Post and Comment models are created
-    # posts: Mapped[list["Post"]] = relationship(back_populates="author")
+    # Relationships
+    posts: Mapped[list["Post"]] = relationship(back_populates="author", cascade="all, delete-orphan")
     # comments: Mapped[list["Comment"]] = relationship(back_populates="author")
+
+
+class Post(Base, TimestampMixin):
+    """
+    Post model representing blog articles.
+
+    Attributes:
+        id: Primary key
+        title: Post title (max 200 chars)
+        slug: URL-friendly unique identifier
+        content: Post content (text)
+        author_id: Foreign key to User
+        published: Publication status (default False)
+        published_at: Timestamp when published (nullable)
+        view_count: Number of views (default 0, non-negative)
+        created_at: Timestamp of creation (from TimestampMixin)
+        updated_at: Timestamp of last update (from TimestampMixin)
+    """
+    __tablename__ = "posts"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    slug: Mapped[str] = mapped_column(String(200), unique=True, nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    published: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    published_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    view_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+
+    # Constraints
+    __table_args__ = (
+        CheckConstraint("view_count >= 0", name="check_view_count_non_negative"),
+    )
+
+    # Relationships
+    author: Mapped["User"] = relationship(back_populates="posts")
+    # comments: Mapped[list["Comment"]] = relationship(back_populates="post", cascade="all, delete-orphan")

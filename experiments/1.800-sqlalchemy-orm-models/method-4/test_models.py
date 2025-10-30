@@ -136,3 +136,116 @@ class TestUserModel:
         # created_at and updated_at should be close in time on creation
         time_diff = (user.updated_at - user.created_at).total_seconds()
         assert time_diff < 1  # Less than 1 second difference
+
+
+# Post Model Tests
+class TestPostModel:
+    """Tests for Post model."""
+
+    def test_post_creation_basic(self, session):
+        """Test basic post creation with required fields."""
+        user = User(username="author", email="author@example.com")
+        session.add(user)
+        session.commit()
+
+        post = Post(
+            title="Test Post",
+            slug="test-post",
+            content="This is test content",
+            author_id=user.id
+        )
+        session.add(post)
+        session.commit()
+
+        assert post.id is not None
+        assert post.title == "Test Post"
+        assert post.slug == "test-post"
+        assert post.content == "This is test content"
+        assert post.author_id == user.id
+        assert post.published is False  # Default
+        assert post.view_count == 0  # Default
+        assert post.created_at is not None
+        assert post.updated_at is not None
+
+    def test_post_slug_unique_constraint(self, session):
+        """Test that duplicate slugs are rejected."""
+        user = User(username="author", email="author@example.com")
+        session.add(user)
+        session.commit()
+
+        post1 = Post(
+            title="Test Post 1",
+            slug="test-post",
+            content="Content 1",
+            author_id=user.id
+        )
+        session.add(post1)
+        session.commit()
+
+        post2 = Post(
+            title="Test Post 2",
+            slug="test-post",
+            content="Content 2",
+            author_id=user.id
+        )
+        session.add(post2)
+
+        with pytest.raises(IntegrityError):
+            session.commit()
+
+    def test_post_view_count_constraint(self, session):
+        """Test that view_count cannot be negative."""
+        user = User(username="author", email="author@example.com")
+        session.add(user)
+        session.commit()
+
+        post = Post(
+            title="Test Post",
+            slug="test-post",
+            content="Content",
+            author_id=user.id,
+            view_count=-1
+        )
+        session.add(post)
+
+        with pytest.raises(IntegrityError):
+            session.commit()
+
+    def test_post_author_relationship(self, session):
+        """Test relationship between Post and User."""
+        user = User(username="author", email="author@example.com")
+        session.add(user)
+        session.commit()
+
+        post = Post(
+            title="Test Post",
+            slug="test-post",
+            content="Content",
+            author_id=user.id
+        )
+        session.add(post)
+        session.commit()
+
+        # Test accessing author through relationship
+        assert post.author.username == "author"
+        assert post.author.email == "author@example.com"
+
+    def test_post_published_flag(self, session):
+        """Test published flag and published_at timestamp."""
+        user = User(username="author", email="author@example.com")
+        session.add(user)
+        session.commit()
+
+        post = Post(
+            title="Test Post",
+            slug="test-post",
+            content="Content",
+            author_id=user.id,
+            published=True,
+            published_at=datetime.now(timezone.utc)
+        )
+        session.add(post)
+        session.commit()
+
+        assert post.published is True
+        assert post.published_at is not None
