@@ -4,7 +4,7 @@ SQLAlchemy ORM models for a blog system.
 from datetime import datetime, timezone
 from typing import Optional
 
-from sqlalchemy import String, Text, Integer, Boolean, DateTime, ForeignKey, CheckConstraint, Table
+from sqlalchemy import String, Text, Integer, Boolean, DateTime, ForeignKey, CheckConstraint, Table, Column
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -33,13 +33,30 @@ class User(Base):
         return f"<User(id={self.id}, username='{self.username}')>"
 
 
+class Tag(Base):
+    """Tag model for categorizing posts."""
+    __tablename__ = 'tags'
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(30), unique=True, nullable=False)
+    slug: Mapped[str] = mapped_column(String(30), unique=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+
+    # Relationships
+    posts: Mapped[list["Post"]] = relationship(secondary="post_tag", back_populates="tags")
+
+    def __repr__(self) -> str:
+        return f"<Tag(id={self.id}, name='{self.name}', slug='{self.slug}')>"
+
+
 # Association table for many-to-many relationship between Post and Tag
+# Must be defined after Tag model but Post can use string reference
 post_tag = Table(
     'post_tag',
     Base.metadata,
-    mapped_column('post_id', ForeignKey('posts.id', ondelete='CASCADE'), primary_key=True),
-    mapped_column('tag_id', ForeignKey('tags.id', ondelete='CASCADE'), primary_key=True),
-    mapped_column('created_at', DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    Column('post_id', ForeignKey('posts.id', ondelete='CASCADE'), primary_key=True),
+    Column('tag_id', ForeignKey('tags.id', ondelete='CASCADE'), primary_key=True),
+    Column('created_at', DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
 )
 
 
@@ -64,7 +81,7 @@ class Post(Base):
     # Relationships
     author: Mapped["User"] = relationship(back_populates="posts")
     comments: Mapped[list["Comment"]] = relationship(back_populates="post", cascade="all, delete-orphan")
-    tags: Mapped[list["Tag"]] = relationship(secondary=post_tag, back_populates="posts")
+    tags: Mapped[list["Tag"]] = relationship(secondary="post_tag", back_populates="posts")
 
     def __repr__(self) -> str:
         return f"<Post(id={self.id}, title='{self.title}', slug='{self.slug}')>"
