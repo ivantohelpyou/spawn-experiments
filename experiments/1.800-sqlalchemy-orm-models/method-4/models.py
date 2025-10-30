@@ -44,3 +44,29 @@ class TimestampMixin:
         onupdate=lambda: datetime.now(timezone.utc),
         nullable=False
     )
+
+
+class User(Base, TimestampMixin):
+    """
+    User model representing blog authors and commenters.
+
+    Attributes:
+        id: Primary key
+        username: Unique username (max 50 chars)
+        email: Unique email address
+        full_name: Optional full name (max 100 chars)
+        bio: Optional biography text
+        created_at: Timestamp of creation (from TimestampMixin)
+        updated_at: Timestamp of last update (from TimestampMixin)
+    """
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
+    email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
+    full_name: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
+    bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+
+    # Relationships will be added when Post and Comment models are created
+    # posts: Mapped[list["Post"]] = relationship(back_populates="author")
+    # comments: Mapped[list["Comment"]] = relationship(back_populates="author")

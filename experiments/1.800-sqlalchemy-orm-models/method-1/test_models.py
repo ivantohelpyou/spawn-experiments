@@ -88,7 +88,8 @@ class TestUserModel:
 
         assert isinstance(user.created_at, datetime)
         assert isinstance(user.updated_at, datetime)
-        assert user.created_at == user.updated_at
+        # Timestamps should be very close (within 1 second)
+        assert abs((user.created_at - user.updated_at).total_seconds()) < 1
 
     def test_user_optional_fields(self, session):
         """Test that full_name and bio are optional."""
