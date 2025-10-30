@@ -17,7 +17,6 @@ from sqlalchemy import (
     Text,
     Boolean,
     Table,
-    UniqueConstraint,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -46,6 +45,16 @@ class TimestampMixin:
     )
 
 
+# Association table for Post-Tag many-to-many relationship
+post_tags = Table(
+    "post_tags",
+    Base.metadata,
+    Column("post_id", ForeignKey("posts.id", ondelete="CASCADE"), primary_key=True),
+    Column("tag_id", ForeignKey("tags.id", ondelete="CASCADE"), primary_key=True),
+    Column("created_at", DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False),
+)
+
+
 class User(Base, TimestampMixin):
     """
     User model representing blog authors and commenters.
@@ -69,7 +78,7 @@ class User(Base, TimestampMixin):
 
     # Relationships
     posts: Mapped[list["Post"]] = relationship(back_populates="author", cascade="all, delete-orphan")
-    # comments: Mapped[list["Comment"]] = relationship(back_populates="author")
+    comments: Mapped[list["Comment"]] = relationship(back_populates="author", cascade="all, delete-orphan")
 
 
 class Post(Base, TimestampMixin):
@@ -106,4 +115,56 @@ class Post(Base, TimestampMixin):
 
     # Relationships
     author: Mapped["User"] = relationship(back_populates="posts")
-    # comments: Mapped[list["Comment"]] = relationship(back_populates="post", cascade="all, delete-orphan")
+    comments: Mapped[list["Comment"]] = relationship(back_populates="post", cascade="all, delete-orphan")
+    tags: Mapped[list["Tag"]] = relationship(secondary=post_tags, back_populates="posts")
+
+
+class Comment(Base, TimestampMixin):
+    """
+    Comment model representing comments on blog posts.
+
+    Attributes:
+        id: Primary key
+        post_id: Foreign key to Post
+        author_id: Foreign key to User
+        content: Comment content (max 1000 chars)
+        is_approved: Approval status (default False)
+        created_at: Timestamp of creation (from TimestampMixin)
+        updated_at: Timestamp of last update (from TimestampMixin)
+    """
+    __tablename__ = "comments"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    post_id: Mapped[int] = mapped_column(ForeignKey("posts.id"), nullable=False)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    content: Mapped[str] = mapped_column(String(1000), nullable=False)
+    is_approved: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+
+    # Relationships
+    post: Mapped["Post"] = relationship(back_populates="comments")
+    author: Mapped["User"] = relationship(back_populates="comments")
+
+
+class Tag(Base):
+    """
+    Tag model representing categorization tags for posts.
+
+    Attributes:
+        id: Primary key
+        name: Tag name (max 30 chars, unique)
+        slug: URL-friendly unique identifier
+        created_at: Timestamp of creation
+    """
+    __tablename__ = "tags"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(30), unique=True, nullable=False)
+    slug: Mapped[str] = mapped_column(String(30), unique=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
+
+    # Relationships
+    posts: Mapped[list["Post"]] = relationship(secondary=post_tags, back_populates="tags")
