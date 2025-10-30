@@ -249,3 +249,37 @@ class TestPostModel:
 
         assert post.published is True
         assert post.published_at is not None
+
+    def test_cascade_delete_posts_when_user_deleted(self, session):
+        """Test that posts are cascade deleted when user is deleted."""
+        user = User(username="author", email="author@example.com")
+        session.add(user)
+        session.commit()
+
+        post1 = Post(
+            title="Test Post 1",
+            slug="test-post-1",
+            content="Content 1",
+            author_id=user.id
+        )
+        post2 = Post(
+            title="Test Post 2",
+            slug="test-post-2",
+            content="Content 2",
+            author_id=user.id
+        )
+        session.add_all([post1, post2])
+        session.commit()
+
+        post1_id = post1.id
+        post2_id = post2.id
+
+        # Delete the user
+        session.delete(user)
+        session.commit()
+
+        # Verify posts are also deleted (cascade)
+        result1 = session.get(Post, post1_id)
+        result2 = session.get(Post, post2_id)
+        assert result1 is None
+        assert result2 is None
