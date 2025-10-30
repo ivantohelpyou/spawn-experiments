@@ -108,3 +108,119 @@ def test_post_unique_slug(session):
 
     with pytest.raises(IntegrityError):
         session.commit()
+
+
+# RED PHASE: Test Post check constraint for view_count
+def test_post_view_count_non_negative(session):
+    """Test that view_count must be non-negative."""
+    from models import User, Post
+
+    user = User(username='johndoe', email='john@example.com')
+    session.add(user)
+    session.commit()
+
+    # Try to create a post with negative view_count
+    post = Post(
+        title='Test Post',
+        slug='test-post',
+        content='Test content',
+        author_id=user.id,
+        view_count=-1
+    )
+    session.add(post)
+
+    # Should fail due to check constraint
+    with pytest.raises(IntegrityError):
+        session.commit()
+
+
+# Test Comment cascade delete
+def test_comment_cascade_delete(session):
+    """Test that deleting a post cascades to its comments."""
+    from models import User, Post, Comment
+
+    user = User(username='johndoe', email='john@example.com')
+    session.add(user)
+    session.commit()
+
+    post = Post(title='Test Post', slug='test-post', content='Content', author_id=user.id)
+    session.add(post)
+    session.commit()
+
+    comment = Comment(post_id=post.id, author_id=user.id, content='Great post!')
+    session.add(comment)
+    session.commit()
+
+    comment_id = comment.id
+
+    # Delete the post
+    session.delete(post)
+    session.commit()
+
+    # Comment should be deleted too
+    deleted_comment = session.get(Comment, comment_id)
+    assert deleted_comment is None
+
+
+# RED PHASE: Test Tag model
+def test_tag_unique_name(session):
+    """Test that tag names must be unique."""
+    from models import Tag
+
+    tag1 = Tag(name='Python', slug='python')
+    session.add(tag1)
+    session.commit()
+
+    # Try to create another tag with the same name
+    tag2 = Tag(name='Python', slug='python-2')
+    session.add(tag2)
+
+    with pytest.raises(IntegrityError):
+        session.commit()
+
+
+def test_tag_unique_slug(session):
+    """Test that tag slugs must be unique."""
+    from models import Tag
+
+    tag1 = Tag(name='Python', slug='python')
+    session.add(tag1)
+    session.commit()
+
+    # Try to create another tag with the same slug
+    tag2 = Tag(name='Python Programming', slug='python')
+    session.add(tag2)
+
+    with pytest.raises(IntegrityError):
+        session.commit()
+
+
+# RED PHASE: Test many-to-many Post-Tag relationship
+def test_post_tag_many_to_many(session):
+    """Test many-to-many relationship between posts and tags."""
+    from models import User, Post, Tag
+
+    user = User(username='johndoe', email='john@example.com')
+    session.add(user)
+    session.commit()
+
+    post = Post(title='Test Post', slug='test-post', content='Content', author_id=user.id)
+    tag1 = Tag(name='Python', slug='python')
+    tag2 = Tag(name='SQLAlchemy', slug='sqlalchemy')
+
+    session.add_all([post, tag1, tag2])
+    session.commit()
+
+    # Add tags to post
+    post.tags.append(tag1)
+    post.tags.append(tag2)
+    session.commit()
+
+    # Verify the relationship
+    assert len(post.tags) == 2
+    assert tag1 in post.tags
+    assert tag2 in post.tags
+
+    # Verify reverse relationship
+    assert post in tag1.posts
+    assert post in tag2.posts

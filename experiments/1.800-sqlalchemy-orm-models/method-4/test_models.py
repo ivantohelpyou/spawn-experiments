@@ -13,7 +13,7 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
-from models import Base, TimestampMixin, User
+from models import Base, TimestampMixin, User, Post
 
 
 @pytest.fixture
