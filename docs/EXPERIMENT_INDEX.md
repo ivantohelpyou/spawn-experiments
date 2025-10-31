@@ -74,6 +74,197 @@
 
 ---
 
+### 🔬 **[1.609 - Intent Classifier](../experiments/1.609-intent-classifier/EXPERIMENT_COMPLETE.md)** (October 6, 2025)
+**Tier 1 LLM Integration** | Analytical Task | Python + Ollama | 8 Implementations (2 levels × 4 methods)
+
+**🎯 KEY FINDINGS:**
+- **Finding #09 Revised as Domain-Specific**: Prompt engineering accelerates creative tasks (+22-36%) but SLOWS analytical tasks (-34%)
+- **Finding #14: Example Bias in LLM Prompts**: Too many examples bias toward memorization over understanding
+- **Hybrid Approach Wins**: Level A+ achieved 91.7% accuracy (beats both simple and complex prompts)
+- **Code Quality ≠ Accuracy**: High-quality code (85-95/100) can still misclassify queries
+
+**Results**:
+- Level A (simple): 76.7% accuracy, 0 errors, 5.4 min avg
+- Level B (complex): 85.0% accuracy, 5 errors, 7.3 min avg
+- Level A+ (hybrid): **91.7% accuracy**, 0 errors, production-ready
+
+**Winner**: Method 4 (Adaptive TDD) - Best speed/quality balance across both levels
+
+---
+
+### 📚 **Library Wrapper Pattern Validation Series** (October 12-24, 2025)
+**Tier 1 Library Integration** | **5 Experiments** | **Finding #15: VERY STRONG Confidence**
+
+#### **[1.610 - Library Wrapper (Text Processing)](../experiments/1.610-library-wrapper-text-processing/EXPERIMENT_REPORT.md)** (October 12, 2025)
+- **Libraries**: FastText + scikit-learn
+- **Winner**: Method 4 (Adaptive TDD) - 92-94/100
+- **Key Finding**: Simple APIs are HARDER to wrap correctly (need more defensive error handling)
+- **Impact**: Established library wrapper methodology baseline (N=1)
+
+#### **[1.611 - Library Wrapper (Time Series)](../experiments/1.611-library-wrapper-time-series/SUMMARY.md)**
+- **Library**: Prophet (Facebook)
+- **Winner**: Method 4 optimal
+- **Impact**: N=2 validation of library wrapper pattern
+
+#### **[1.612 - Library Wrapper (Gradient Boosting)](../experiments/1.612-library-wrapper-gradient-boosting/SUMMARY.md)**
+- **Library**: XGBoost
+- **Winner**: Method 4 optimal
+- **Impact**: N=3 validation, pattern becoming robust
+
+#### **[1.623 - Library Wrapper (numpy-financial)](../experiments/1.623-numpy-financial-wrapper/EXPERIMENT_REPORT.md)** (October 24, 2025)
+- **Library**: numpy-financial (simple API)
+- **Winner**: Method 4 - 96/100 in 6.0 min
+- **Key Finding**: Pattern holds regardless of API complexity
+- **Impact**: **Finding #15 Validated** - VERY STRONG confidence (N=5 including 1.610, 1.617)
+
+**Pattern Summary**: Method 4 (Adaptive TDD) optimal for ALL library wrappers (92-96/100)
+
+---
+
+### 🎲 **Discrete Event Simulation Series** (October 18-20, 2025)
+**Tier 1 DES Integration** | **4 Experiments** | **Finding #16: Method 3 Optimal for DES**
+
+#### **[1.700 - M/M/1 Queue Simulation](../experiments/1.700-salabim-basic-queue/EXPERIMENT_COMPLETE.md)** (October 18, 2025)
+- **Task**: Basic queueing theory simulation with salabim
+- **Winner**: Method 3 (Pure TDD) - **9 minutes**, 100% test coverage
+- **Key Finding**: TDD works EXCELLENTLY for discrete event simulation (refuted hypothesis)
+- **Impact**: First evidence that event-driven programming responds well to test-first approach
+
+#### **[1.701 - M/M/1 Queue Animation](../experiments/1.701-salabim-animation/EXPERIMENT_COMPLETE.md)** (October 18, 2025)
+- **Task**: Add visual animation to queue simulation
+- **Winner**: Method 3 (Pure TDD) - **45 minutes**, 12 tests, 75% coverage
+- **Key Discovery**: **TDD works for visual/animation code** using "test structure, not appearance" strategy
+- **Impact**: Validated that visual code can be test-driven by testing object creation, not appearance
+
+#### **[1.702 - Grid Search Simulation](../experiments/1.702-grid-search-simulation/SUMMARY.md)**
+- **Task**: Parameter optimization with grid search + pandas
+- **Winner**: Method 3 - 98/100 in 9m 32s
+- **Key Finding**: Closest M3 vs M4 gap ever (2 points) - multi-library integration helped M4
+- **Impact**: Validated simulation pattern holds for optimization integration
+
+#### **[1.703 - scipy.optimize Simulation](../experiments/1.703-scipy-optimize-simulation/SUMMARY.md)**
+- **Task**: Nelder-Mead optimization with simulation objective
+- **Winner**: Method 3 - **99/100** 🏆 **HISTORIC HIGH SCORE**
+- **Key Achievement**: ROBUST confidence achieved (N=4, 100% success rate for Method 3)
+- **Impact**: **Finding #16: DES Library Methodology** - Method 3 optimal for discrete event simulation
+
+---
+
+### 🤖 **LLM Task Classification Series** (October 25-28, 2025)
+**Tier 1 LLM Integration** | **Finding: LLM Creative Pattern = VERY STRONG (N=6)**
+
+#### **[1.613 - Text Summarization](../experiments/1.613-text-summarization/EXPERIMENT_REPORT.md)** (October 25, 2025)
+- **Research Question**: Is summarization creative or analytical?
+- **Winner**: Method 2 (Specification-Driven) - 96/100
+- **Key Finding**: Text summarization is a **CREATIVE** task
+- **Impact**: LLM Creative pattern upgraded to ROBUST (N=4, 100% consistency)
+
+#### **[1.615 - Data Extraction](../experiments/1.615-data-extraction/EXPERIMENT_REPORT.md)** (October 26, 2025)
+- **Task**: Extract structured data from unstructured text using LLMs
+- **Winner**: Method 2 optimal
+- **Impact**: LLM Creative pattern CONFIRMED (N=5)
+
+#### **[1.616 - LLM API Wrapper](../experiments/1.616-llm-api-wrapper/EXPERIMENT_REPORT.md)** (October 28, 2025)
+- **Research Question**: Is LLM API wrapper a "library wrapper" or "LLM integration" task?
+- **Winner**: Method 2 - 95/100 (Method 4 close second: 93/100 - **smallest gap ever: 2 points**)
+- **Key Finding**: **Hypothesis B CONFIRMED** - It's barely LLM integration (boundary case)
+- **Insight**: Multi-provider complexity favors upfront design despite no prompt engineering
+- **Impact**: Identified boundary between library wrapper and LLM integration patterns
+
+#### **[1.617 - REST API Client](../experiments/1.617-rest-api-client/EXPERIMENT_REPORT.md)** (October 28, 2025)
+- **Task**: HTTP client wrapper for REST APIs
+- **Winner**: Method 4 optimal
+- **Impact**: Validated library wrapper pattern extends to network API clients (N=5 completed)
+
+---
+
+### 🗄️ **Database-First Architecture Series** (October 29-31, 2025)
+**Tier 1 Database Integration** | **Viability Study** | **Layered Architecture Pattern**
+
+#### **[1.800 - SQLAlchemy ORM Models](../experiments/1.800-sqlalchemy-orm-models/EXPERIMENT_REPORT.md)** (October 29, 2025)
+- **Task**: Blog system ORM (User, Post, Comment, Tag) with relationships and constraints
+- **Winner**: Method 2 (Specification-Driven) - 95/100 with 23KB specification
+- **Runner-up**: Method 4 (Adaptive TDD) - 90/100, best balance
+- **Notable**: Method 1 fastest (6m 48s), Method 3 most concise (108 lines)
+- **Impact**: Established database foundation layer (Tables, Relationships, Schemas)
+
+#### **[1.801 - Database Migrations](../experiments/1.801-database-migrations/EXPERIMENT_REPORT.md)** (October 29, 2025)
+- **Task**: Multi-tenancy migration (add org_id to all tables)
+- **Winner**: Method 3 (TDD) - **98/100** 🏆
+- **MAJOR SURPRISE**: Method 4 incomplete (50/100) - over-invested in testing, failed to deliver
+- **Key Insight**: Complex multi-step processes favor TDD's incremental validation
+- **Impact**: Test-first approach caught edge cases, ensured data safety and rollback integrity
+
+#### **[1.802 - Database Seeding](../experiments/1.802-database-seeding/EXPERIMENT_REPORT.md)** (October 29-31, 2025)
+- **Task**: Generate realistic relational data with foreign key integrity
+- **Winner**: Method 3 (TDD) - 94/100 (999 LOC tests, 117% test ratio)
+- **Runner-up**: Method 2 - 92/100
+- **Redeemed**: Method 4 - 88/100 (learned from 1.801 failure)
+- **Key Achievement**: 100% file preservation (protocols working)
+- **Impact**: TDD excels for data generation with comprehensive edge case handling
+
+#### **[1.803 - Database Queries (CRUD/ORM Patterns)](../experiments/1.803-database-queries/EXPERIMENT_REPORT.md)** (November 1, 2025)
+- **Task**: Safe, efficient data retrieval patterns (multi-tenant, JOINs, search, analytics, pagination)
+- **Winner**: Method 3 (TDD) - 98/100 (3rd consecutive database win)
+- **Code Efficiency**: Method 3: 383 lines vs Method 2: 1,300 lines (3.4X less code)
+- **Key Achievement**: All 4 methods delivered production-ready query libraries with 100% org_id isolation
+- **Impact**: **Finding #18** - TDD dominates database layer (ROBUST, N=3)
+  - Multi-tenant security requires test-first validation
+  - Performance (N+1 queries) detectable through testing
+  - Pattern: Database Layer → TDD Optimal (average 96.7/100)
+
+#### **[1.804 - Database Transactions (ACID Patterns)](../experiments/1.804-database-transactions/EXPERIMENT_REPORT.md)** (October 31, 2025)
+- **Task**: ACID transaction patterns for complex multi-step operations
+- **Winner**: Method 3 (TDD) - **99/100** 🏆 (4th consecutive database win, highest database score)
+- **Code Efficiency**: Method 3: 433 lines vs 579-734 (other methods), most efficient
+- **Critical Insight**: 62.5% rollback tests (highest ratio) → rollback-first testing essential
+- **Impact**: **Finding #19** - Rollback-first testing essential for atomicity
+  - Pattern ROBUST (N=4): Average 97.25/100 across all database experiments
+  - Database layer requires TDD discipline for stateful systems
+  - Next Research: Will TDD advantage persist for API layer (1.810)?
+
+#### **[1.810 - REST API with Database Foundation](../experiments/1.810-rest-api-database/EXPERIMENT_REPORT.md)** (November 1, 2025)
+- **Task**: Flask-RESTful CRUD API for multi-tenant blog system, leveraging database foundation (1.800-1.804)
+- **Winners**: **TIE - Method 2 AND Method 3 both 100/100** 🏆🏆 (Pattern shift from database layer)
+- **Code Efficiency**: Method 3: 317 lines (most efficient) vs Method 2: 4,039 lines (19X difference)
+- **Key Results**:
+  - Method 2 (Spec): 100/100 - 1,110-line OpenAPI spec, comprehensive documentation
+  - Method 3 (TDD): 100/100 - Most efficient (317 lines), 44/44 tests passing, 77% coverage
+  - Method 4 (Adaptive): 92/100 - Risk-based (45/45 tests, 85% coverage)
+  - Method 1 (Immediate): 88/100 - Fast (2 hrs) but needs debugging (8/39 tests passing)
+- **Impact**: **Finding #20** - API layer enables multiple optimal approaches (unlike database layer where M3 dominated)
+- **Impact**: **Finding #21** - Code efficiency varies 19X across methods (317 vs 4,039 lines)
+- **Impact**: **Finding #22** - Foundation leverage accelerates development 50-60% (all methods reused 2,500+ lines)
+- **Critical Insight**: Stable database foundation enables both spec-first AND test-first to achieve perfection
+- **Pattern Shift**: Database layer → M3 dominates; API layer → M2 AND M3 both perfect
+
+#### **[1.811 - API Error Handling](../experiments/1.811-api-error-handling/EXPERIMENT_REPORT.md)** (November 1, 2025)
+- **Task**: Comprehensive error handling for database constraint violations, validation errors, and edge cases
+- **Winners**: **TIE - Method 1 AND Method 4 both 100/100** 🏆🏆 (Pattern shift from general API)
+- **Code Efficiency**: Method 4: 577 lines (most efficient) vs Method 2: 3,098 lines (5.4X difference)
+- **Key Results**:
+  - Method 1 (Immediate): 100/100 - Fastest (2.7 hrs), 34/34 tests passing (100%)
+  - Method 4 (Adaptive): 100/100 - Most efficient (577 lines), 28/28 tests passing (100%)
+  - Method 3 (TDD): 85/100 - Test-first didn't catch integration issues (29/33 tests, 87.9%)
+  - Method 2 (Spec): 76/100 - 1,488-line spec didn't prevent failures (22/29 tests, 75.9%)
+- **Impact**: **Finding #23** - Error-focused work favors pragmatic approaches (emergent runtime complexity)
+- **Impact**: **Finding #24** - Specification overhead doesn't guarantee quality (1,488 lines → 75.9% pass rate)
+- **Impact**: **Finding #25** - Test-first doesn't catch integration issues (87.9% pass rate despite TDD)
+- **Impact**: **Finding #26** - Adaptive TDD achieves efficiency + quality (577 lines, 100/100)
+- **Critical Insight**: Error handling requires pragmatic iteration over systematic design
+- **Pattern Shift**: General API → M2 & M3 tie; Error handling → M1 & M4 tie
+
+**Series Status**: Phase 1-3 complete (8/9 core experiments) ✅
+- **Phase 1**: Foundation (1.800-1.802) - ORM, Migrations, Seeding ✅
+- **Phase 2**: Data Access (1.803-1.804) - Queries, Transactions ✅
+- **Phase 3**: API Layer (1.810-1.811) - Complete ✅
+  - 1.810: REST API - Methods 2 AND 3: 100/100 ✅ (systematic approaches optimal)
+  - 1.811: Error Handling - Methods 1 AND 4: 100/100 ✅ (pragmatic approaches optimal)
+- **Database Pattern**: Method 3 (TDD) optimal for database layer (N=4, 97.25/100 avg)
+- **API Pattern**: Task-dependent methodology (general→M2/M3, errors→M1/M4) - VALIDATED (N=2)
+
+---
+
 ### ✅ **[1.506 - IPv4/IPv6 Address Validator](../experiments/1.506-ipv4-ipv6-address-validator/EXPERIMENT_REPORT.md)** (September 25, 2025)
 **Tier 1A Extension** | **Framework Validation** | Python | Network Address Validation | 4-method comparison
 
@@ -267,16 +458,26 @@
 
 ### Summary
 
-**Total Completed Experiments**: 23+
+**Total Completed Experiments**: 43+
 - **String Processing (1.1XX)**: 4 experiments
 - **Mathematical Operations (1.2XX)**: 4 experiments
 - **Data Structures (1.3XX)**: 1 experiment
 - **Security/Cryptography (1.4XX)**: 1 experiment
 - **Input Validation (1.5XX)**: 7+ experiments ✅ **DOMAIN + SEVERED BRANCH**
-- **LLM Integration (1.6XX)**: 3 experiments ✅ **POETRY GENERATOR SERIES**
+- **LLM Integration (1.6XX)**: 11 experiments ✅ **POETRY SERIES + TASK CLASSIFICATION + API WRAPPERS**
   - 1.608: Haiku (4 runs, Findings #09 & #10)
   - 1.608.A: Iambic Pentameter (88/100 quality)
   - 1.608.B: Limerick (92/100 quality, Finding #13)
+  - 1.609: Intent Classifier (Finding #09 Revised, Finding #14)
+  - 1.610-1.612, 1.623: Library Wrappers (Finding #15 - VERY STRONG)
+  - 1.613, 1.615: Text Summarization & Data Extraction (LLM Creative N=5)
+  - 1.616, 1.617: LLM & REST API Wrappers (Boundary identification)
+- **Discrete Event Simulation (1.7XX)**: 4 experiments ✅ **SIMULATION SERIES**
+  - 1.700-1.703: salabim + optimization (Finding #16 - Method 3 optimal, 99/100 historic high)
+- **Database Integration (1.8XX)**: 3 experiments ✅ **DATABASE-FIRST ARCHITECTURE**
+  - 1.800: ORM Models (Method 2: 95/100)
+  - 1.801: Migrations (Method 3: 98/100)
+  - 1.802: Seeding (Method 3: 94/100)
 - **CLI Tools (2.5XX)**: 4+ experiments ✅ **COMPONENT DISCOVERY BREAKTHROUGH**
 
 ---
@@ -343,20 +544,57 @@ Experience methodology differences live! These demo scripts can be run from the 
 - Time is critical
 - Problem is well-understood
 
-**Use Method 2 (Specification) when:**
-- Complex business requirements
+**Use Method 2 (Specification-Driven) when:**
+- **LLM integration projects** (88-96/100 across creative tasks) ⭐
+- **REST API development - general** (100/100, ties with M3) ⭐
+  - Public APIs requiring OpenAPI documentation
+  - Multiple stakeholders need review
+  - Comprehensive API documentation needed
+- Complex business requirements with multiple failure modes
 - Team collaboration needed
-- Building APIs or libraries
+- Database schema design (ORM models)
+- ❌ **AVOID for error handling** (76/100 in 1.811 - specification didn't prevent failures)
 
-**Use Method 3 (TDD) when:**
+**Use Method 1 (Immediate) when:**
+- Prototyping or exploring
+- Time is critical
+- Problem is well-understood
+- **Error handling** (100/100 in 1.811, ties with M4) ⭐
+  - Fastest delivery (2.7 hrs)
+  - Emergent runtime complexity
+  - Quick iteration needed
+  - Pragmatic error boundaries
+
+**Use Method 3 (Pure TDD) when:**
+- **Database layer development** (94-99/100 across 4 experiments, average 97.25/100) ⭐⭐
+  - Migrations (98/100 - incremental validation)
+  - Seeding (94/100 - edge case handling)
+  - Queries (98/100 - multi-tenant security, N+1 prevention)
+  - Transactions (99/100 - rollback-first testing, atomicity)
+- **REST API development - general** (100/100, ties with M2) ⭐⭐
+  - Most efficient code (317 lines vs 4,039)
+  - Internal APIs (less documentation)
+  - Fast iteration needed
+  - Code efficiency critical
+- **Discrete event simulation** (94-99/100 across 4 experiments) ⭐
 - Standard development tasks
 - Code quality matters
+- Visual/animation code (test structure, not appearance)
 - Refactoring existing code
+- ❌ **AVOID for error handling** (85/100 in 1.811 - test-first didn't catch integration issues)
 
-**Use Method 4 (Validated) when:**
+**Use Method 4 (Adaptive TDD) when:**
+- **Library wrappers** (92-96/100 across 5 experiments) ⭐
+- **Error handling** (100/100 in 1.811, ties with M1) ⭐
+  - Most efficient code (577 lines)
+  - Risk-based testing
+  - Strategic error coverage
+  - Production-quality balance
+- **Input validation** (1M+ validations/sec performance)
 - Mission-critical systems
 - Security is paramount
-- Test quality essential
+- Strategic test quality essential
+- Production-quality balance needed
 
 ---
 
@@ -387,4 +625,4 @@ Experience methodology differences live! These demo scripts can be run from the 
 
 ---
 
-*Last Updated: October 1, 2025*
+*Last Updated: November 1, 2025 (1.811 complete - Phase 3 API Layer complete, task-specific methodology validated)*
