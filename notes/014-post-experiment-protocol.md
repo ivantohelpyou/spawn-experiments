@@ -25,7 +25,40 @@ After completing any spawn experiment, follow this checklist to maintain project
   - Key results summary
   - Link to experiment report
 
-### 4. Update README.md Homepage
+### 4. Update EXPERIMENT_HISTORY.md
+- [ ] Add experiment entry to chronological narrative
+- [ ] Document new findings with sequence numbers (#XX)
+- [ ] Update research velocity and pattern status
+- [ ] Add to appropriate phase/series section
+
+### 5. Update NEXT_EXPERIMENTS_CHECKLIST.md
+- [ ] Mark experiment as complete with results
+- [ ] Update pattern validation status (PROVISIONAL → ROBUST, etc.)
+- [ ] Update series progress tracking
+- [ ] Recommend next experiment based on results
+
+### 6. Document Unlocked Capabilities
+- [ ] **Create/update modular file** in `docs/unlocked/`:
+  - Filename format: `[experiment-range]-[description].md` (e.g., `1.800-1.804-database-layer.md`)
+  - Include: What you can build, code examples, methodology recommendations
+  - Include: Build times, confidence levels, use cases
+- [ ] **Update UNLOCKED_COMPONENTS_MAP.md**:
+  - Add new component series if first in category
+  - Add component entries with methodology and scores
+  - Update tier-based catalog (Tier 1/2/3)
+  - Update total components count
+- [ ] Link from EXPERIMENT_INDEX.md to unlocked capabilities
+
+### 7. Create Research Findings (if significant pattern)
+- [ ] **Create numbered finding** in `findings/` if:
+  - New pattern validated (PROVISIONAL+)
+  - Pattern confidence upgraded (e.g., PROVISIONAL → ROBUST)
+  - Major discovery about methodology effectiveness
+- [ ] Filename format: `[number]-[description].md`
+- [ ] Include: Evidence, experiments, confidence level, implications
+- [ ] Reference from EXPERIMENT_HISTORY.md
+
+### 8. Update README.md Homepage
 - [ ] Add new experiment to "LATEST EXPERIMENT" section
 - [ ] Move previous latest to appropriate historical section
 - [ ] Update any relevant statistics or counters
