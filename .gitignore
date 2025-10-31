@@ -201,3 +201,10 @@ design/
 # Production code extracted from experiments (private only, not for public repo)
 /production/
 production/
+
+# API Keys and Secrets
+api-keys.json
+*.key
+*.pem
+.env
+.env.local

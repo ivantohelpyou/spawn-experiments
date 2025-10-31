@@ -1,0 +1,22 @@
+{
+  "anthropic": {
+    "api_key": "YOUR_ANTHROPIC_API_KEY_HERE",
+    "default_model": "claude-sonnet-4-20250514",
+    "api_version": "2023-06-01",
+    "base_url": "https://api.anthropic.com/v1/messages"
+  },
+  "openai": {
+    "api_key": "YOUR_OPENAI_API_KEY_HERE",
+    "default_model": "gpt-3.5-turbo",
+    "base_url": "https://api.openai.com/v1/chat/completions"
+  },
+  "ollama": {
+    "api_key": null,
+    "default_model": "llama3.2",
+    "base_url": "http://localhost:11434"
+  },
+  "github": {
+    "token": "YOUR_GITHUB_TOKEN_HERE",
+    "base_url": "https://api.github.com"
+  }
+}
